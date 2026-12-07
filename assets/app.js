@@ -55,6 +55,8 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const colore = (tipo) => cssVar(`--c-${tipo}`);
+  // fa ripartire un'animazione CSS sullo stesso elemento
+  const ripeti = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
   const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 
   function fa(giorni) {
@@ -75,8 +77,8 @@
 
   async function carica() {
     const [riviste, stato] = await Promise.all([
-      fetch("data/riviste.json").then((r) => r.json()),
-      fetch("data/stato.json").then((r) => (r.ok ? r.json() : { riviste: {} })).catch(() => ({ riviste: {} })),
+      fetch("data/riviste.json", { cache: "no-cache" }).then((r) => r.json()),
+      fetch("data/stato.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : { riviste: {} })).catch(() => ({ riviste: {} })),
     ]);
     aggiornato = stato.aggiornato ? new Date(stato.aggiornato) : null;
     const now = Date.now();
@@ -185,7 +187,7 @@
     altro.value = inAltro ? st.cerca : "";
     altro.classList.toggle("on", !!inAltro);
     $("#f-attive").checked = st.soloAttive;
-    if ($("#q").value.trim().toLowerCase() !== st.q) $("#q").value = st.q;
+    if (!st.q && $("#q").value) $("#q").value = "";   // tocca il campo solo quando si azzera
   }
 
   function riassunto(n) {
@@ -443,9 +445,11 @@
   // ------------------------------------------------------------ aggiornamento
   function aggiorna(filtriCambiati = false) {
     const ok = new Set(R.filter((r) => passa(r)).map((r) => r.id));
-    $("#summary-text").innerHTML = st.view === "uscite" ? riassuntoUscite() : riassunto(ok.size);
+    const frase = st.view === "uscite" ? riassuntoUscite() : riassunto(ok.size);
+    const sp = $("#summary-text");
+    if (sp.innerHTML !== frase) { sp.innerHTML = frase; ripeti(sp, "agg"); }
     const ferme = R.filter((r) => passa(r, true) && FERME.has(r.vita)).length;
-    $("#f-attive-lbl").textContent = `Nascondi le riviste ferme o chiuse (${ferme})`;
+    $("#f-attive-lbl").innerHTML = `Nascondi le riviste ferme o chiuse <span class="num" title="riviste nascoste">${ferme}</span>`;
     if (nodeSel) {
       nodeSel.classed("dim", (d) => !ok.has(d.id));
       linkSel.classed("dim", (l) => !ok.has(l.source.id));
@@ -568,7 +572,9 @@
       </dl>
       <h3>Riviste affini</h3>
       <div class="affini">${aff}</div>`;
+    const eraAperto = !p.hidden;
     p.hidden = false;
+    if (eraAperto) [...p.children].forEach((c) => ripeti(c, "agg"));
     p.querySelector(".close").addEventListener("click", chiudiPannello);
     p.querySelectorAll(".affini button").forEach((b) => b.addEventListener("click", () => apriPannello(b.dataset.id)));
     p.querySelectorAll("button[data-funz]").forEach((b) => b.addEventListener("click", () => { st.cerca = b.dataset.funz; cambiaFiltri(); }));
@@ -687,8 +693,8 @@
       el.innerHTML = `<p class="vuota">Nessuna rivista corrisponde ai filtri. <button class="lnk" data-act="reset">Azzera i filtri</button></p>`;
       return;
     }
-    el.innerHTML = `<div class="grid">${rows.map((r) => `
-      <article class="card t-${r.tipo}" data-id="${r.id}" tabindex="0">
+    el.innerHTML = `<div class="grid">${rows.map((r, i) => `
+      <article class="card t-${r.tipo}" data-id="${r.id}" tabindex="0" style="--i:${Math.min(i, 14)}">
         <div class="top"><span class="kind"><span class="dot" style="background:var(--c-${r.tipo})"></span>${esc(TIPI.find((t) => t.id === r.tipo).label)}</span>
           <span class="stato">${vitaGlyph(r.vita, colore(r.tipo))}${esc(V[r.vita].label)}</span></div>
         <h3>${esc(r.nome)}</h3>
@@ -751,10 +757,10 @@
     }
     const items = tutte.slice(0, quanteUscite);
     let html = "", gruppo = null;
-    items.forEach((a) => {
+    items.forEach((a, i) => {
       const gl = etichettaGiorno(a.t);
       if (gl !== gruppo) { html += `${gruppo ? "</ol>" : ""}<h3 class="giorno">${gl}</h3><ol class="flusso">`; gruppo = gl; }
-      html += `<li class="usc">
+      html += `<li class="usc" style="--i:${Math.min(i % 60, 14)}">
         <a class="tt" href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.titolo)}</a>
         <div class="meta"><button class="riv" type="button" data-id="${a.r.id}"><span class="dot" style="background:var(--c-${a.r.tipo})"></span>${esc(a.r.nome)}</button>${a.autore ? ` <span class="sep">·</span> ${esc(a.autore)}` : ""} <span class="sep">·</span> <span class="quando">${fa((Date.now() - a.t) / DAY)}</span></div>
       </li>`;
