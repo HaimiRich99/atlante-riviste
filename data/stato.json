@@ -1,0 +1,3739 @@
+{
+ "aggiornato": "2026-11-20T14:27:19Z",
+ "riviste": {
+  "a4": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "esito": "non-monitorata"
+  },
+  "alkalina": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wix",
+   "esito": "senza-date",
+   "segnali": {
+    "sitemap": "2026-11-20T00:00:00Z"
+   }
+  },
+  "alma-poesia": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wix",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-17T19:56:57Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Nota di lettura a \"Restituzione\" di Ilaria Palomba",
+    "link": "https://www.almapoesia.it/post/nota-di-lettura-a-restituzione-di-ilaria-palomba"
+   },
+   "n90": 9,
+   "segnali": {
+    "feed": "2026-11-17T19:56:57Z",
+    "sitemap": "2026-11-17T00:00:00Z"
+   },
+   "feed": "https://www.almapoesia.it/blog-feed.xml"
+  },
+  "altri-animali": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-17T23:08:48Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Novanta numeri per fotografare l’Italia: in anteprima un racconto da “Bancolotto. Numeri quasi vincenti”",
+    "link": "https://altrianimali-blog.vercel.app/blog/novanta-numeri-per-fotografare-litalia-in-anteprima-un-racconto-da-bancolotto-numeri-quasi-vincenti/"
+   },
+   "n90": 5,
+   "segnali": {
+    "feed": "2026-11-17T23:08:48Z",
+    "sitemap": "2026-11-20T00:00:00Z"
+   },
+   "feed": "https://www.altrianimali.it/rss.xml"
+  },
+  "ammatula": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "senza-date",
+   "segnali": {
+    "sitemap": "2020-04-23T09:26:32Z"
+   }
+  },
+  "antinomie": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "RemoteDisconnected: Remote end closed connection without response"
+  },
+  "apolide": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "substack",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-14T10:43:25Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "La lingua che non doveva esistere",
+    "link": "https://rivistapolide.substack.com/p/la-lingua-che-non-doveva-esistere"
+   },
+   "n90": 11,
+   "segnali": {
+    "feed": "2026-11-14T10:43:25Z",
+    "sitemap": "2026-11-19T00:00:00Z"
+   },
+   "feed": "https://rivistapolide.substack.com/feed"
+  },
+  "appeso": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-19T11:18:49Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "L’archivio",
+    "link": "https://appesorivista.com/2026/11/19/valentina-presti-danisi-archivio/"
+   },
+   "n90": 18,
+   "segnali": {
+    "wordpress": "2026-11-19T11:18:49Z",
+    "feed": "2026-11-19T11:18:49Z",
+    "sitemap": "2026-11-19T14:23:43Z",
+    "homepage": "2026-11-19T12:00:00Z"
+   },
+   "feed": "https://appesorivista.com/feed/"
+  },
+  "arcipelago-itaca": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "esito": "senza-date",
+   "segnali": {
+    "sitemap": "2026-11-12T09:22:37Z"
+   }
+  },
+  "atelier": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "url_finale": "https://atelierpoesia.it/",
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-19T05:00:28Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Deliquio della sillaba, battesimo profano: inediti di Giacomo Trinci",
+    "link": "https://atelierpoesia.it/giacomo-trinci-poesie-inedite/"
+   },
+   "n90": 31,
+   "segnali": {
+    "wordpress": "2026-11-19T05:00:28Z",
+    "feed": "2026-11-19T05:00:28Z",
+    "sitemap": "2026-11-19T12:59:09Z",
+    "homepage": "2025-09-05T12:41:50Z"
+   },
+   "feed": "https://atelierpoesia.it/feed/"
+  },
+  "atomi": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "esito": "social"
+  },
+  "avamposto": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-12T00:00:00Z",
+    "fonte": "sitemap",
+    "certezza": "stima",
+    "link": "https://www.avampostopoesia.com/fuoricampo/alice-oswald-il-colore-dell%E2%80%99acqua"
+   },
+   "segnali": {
+    "sitemap": "2026-11-12T00:00:00Z"
+   }
+  },
+  "axolotl": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 403,
+   "esito": "irraggiungibile"
+  },
+  "balena-bianca": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T07:30:00Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Camp Miasma e l’horror che va oltre la paura",
+    "link": "https://www.labalenabianca.com/2026/11/20/camp-miasma-e-lhorror-che-va-oltre-la-paura/"
+   },
+   "n90": 33,
+   "segnali": {
+    "wordpress": "2026-11-20T07:30:00Z",
+    "feed": "2026-11-20T07:30:00Z",
+    "sitemap": "2026-11-20T07:54:40Z",
+    "homepage": "2026-11-20T12:00:00Z"
+   },
+   "feed": "https://www.labalenabianca.com/feed/"
+  },
+  "biro": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "url_finale": "https://www.biroconlaccento.com/",
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-13T23:26:50Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "La Sentinella",
+    "link": "https://www.biroconlaccento.com/2026/11/14/la-sentinella/"
+   },
+   "n90": 3,
+   "segnali": {
+    "wordpress": "2026-11-13T23:26:50Z",
+    "feed": "2026-11-13T23:26:50Z",
+    "sitemap": "2026-11-14T12:36:20Z",
+    "homepage": "2026-11-14T12:00:00Z"
+   },
+   "feed": "https://www.biroconlaccento.com/feed/"
+  },
+  "blam": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-16T23:15:10Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Perchè tutti leggono “I Lázár”, romanzo d’esordio di Nelio Biederman sulla famiglia ungherese simbolo del crollo dell’Europa",
+    "link": "https://www.rivistablam.it/libri/recensioni/i-lazar-nelio-biedermann-trama-recensione/"
+   },
+   "n90": 33,
+   "segnali": {
+    "wordpress": "2026-11-16T23:15:10Z",
+    "feed": "2026-11-16T23:15:10Z",
+    "sitemap": "2026-11-16T23:15:10Z",
+    "homepage": "2019-09-28T12:52:50Z"
+   },
+   "feed": "https://www.rivistablam.it/feed/"
+  },
+  "bomarsce": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "senza-date",
+   "segnali": {
+    "sitemap": "2026-11-17T09:28:45Z"
+   }
+  },
+  "bookish-explorer": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "RemoteDisconnected: Remote end closed connection without response"
+  },
+  "border-liber": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-19T11:29:51Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Festival pianistico Alessandro Longo: l’inaugurazione ad Amantea",
+    "link": "https://www.borderliber.it/festival-pianistico-alessandro-longo/"
+   },
+   "n90": 122,
+   "segnali": {
+    "wordpress": "2026-11-19T11:29:51Z",
+    "feed": "2026-11-19T11:29:51Z",
+    "sitemap": "2026-11-19T12:05:42Z",
+    "homepage": "2024-01-12T22:11:04Z"
+   },
+   "feed": "https://www.borderliber.it/feed/"
+  },
+  "breccia": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "[Errno 11001] getaddrinfo failed"
+  },
+  "calvario": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-15T23:57:00Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Il cavaliere – racconto di Irene Spini",
+    "link": "https://calvariorivista.it/il-cavaliere-racconto-di-irene-spini/"
+   },
+   "n90": 9,
+   "segnali": {
+    "wordpress": "2026-11-15T23:57:00Z",
+    "feed": "2026-11-15T23:57:00Z",
+    "sitemap": "2026-11-15T23:57:00Z",
+    "homepage": "2026-11-16T12:00:00Z"
+   },
+   "feed": "https://calvariorivista.it/feed/"
+  },
+  "caratteri": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "[Errno 11001] getaddrinfo failed"
+  },
+  "carie": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wix",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2025-06-30T18:36:28Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Il romanzo dell’inazione",
+    "link": "https://www.carieletterarie.org/post/il-romanzo-dell-inazione"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2025-06-30T18:36:28Z",
+    "sitemap": "2025-06-30T00:00:00Z"
+   },
+   "feed": "https://www.carieletterarie.org/blog-feed.xml"
+  },
+  "carmilla": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-19T21:00:12Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Si sentiva assolto",
+    "link": "https://www.carmillaonline.com/2026/11/19/si-sentiva-assolto/"
+   },
+   "n90": 91,
+   "segnali": {
+    "wordpress": "2026-11-19T21:00:12Z",
+    "feed": "2026-11-19T21:00:12Z",
+    "sitemap": "2026-11-19T13:35:36Z",
+    "homepage": "2026-11-19T22:00:12Z"
+   },
+   "feed": "https://www.carmillaonline.com/feed/"
+  },
+  "carteggi": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2023-02-08T19:03:26Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "“Salernitudine” di Ennio Abate",
+    "link": "https://www.carteggiletterari.it/2023/02/08/salernitudine-di-ennio-abate/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2023-02-08T19:03:26Z",
+    "feed": "2023-02-08T19:03:26Z",
+    "sitemap": "2023-02-09T10:17:19Z",
+    "homepage": "2023-02-08T21:44:36Z"
+   },
+   "feed": "https://www.carteggiletterari.it/feed/"
+  },
+  "casamatta": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2023-01-18T14:23:39Z",
+    "fonte": "sitemap",
+    "certezza": "stima",
+    "link": "https://www.casamattablog.it/racconto/mei-banfa-il-fucile-belga-di-alessandro-rolandi/"
+   },
+   "ultimo_certo": {
+    "data": "2022-09-12T07:11:12Z",
+    "fonte": "wordpress",
+    "titolo": "COMUNICATO IMPORTANTE DELLA REDAZIONE",
+    "link": "https://www.casamattablog.it/senza-categoria/comunicato-della-redazione-2/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2022-09-12T07:11:12Z",
+    "feed": "2022-09-12T07:11:12Z",
+    "sitemap": "2023-01-18T14:23:39Z",
+    "homepage": "2022-09-13T07:12:42Z"
+   },
+   "feed": "https://www.casamattablog.it/feed/"
+  },
+  "cattedrale": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "squarespace",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T12:00:00Z",
+    "fonte": "homepage",
+    "certezza": "stima",
+    "link": "/racconti-dautore-in/2026/11/20/in-cattiva-compagnia-di-vladimir-korolenko"
+   },
+   "segnali": {
+    "sitemap": "2026-11-18T00:00:00Z",
+    "homepage": "2026-11-20T12:00:00Z"
+   }
+  },
+  "charta-sporca": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-17T06:59:58Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Poesia in forma di ronda #1 – Broncosol",
+    "link": "https://www.chartasporca.it/poesia-in-forma-di-ronda-1-broncosol/"
+   },
+   "n90": 14,
+   "segnali": {
+    "wordpress": "2026-11-17T06:59:58Z",
+    "feed": "2026-11-17T06:59:58Z",
+    "sitemap": "2026-11-17T07:00:00Z",
+    "homepage": "2026-11-17T12:00:00Z"
+   },
+   "feed": "https://www.chartasporca.it/feed/"
+  },
+  "cipresso-bianco": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2025-02-11T11:14:27Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Dai mondi al mondo. L’Universo verso l’uno e la poetica del ritorno",
+    "link": "https://ilcipressobianco.it/dai-mondi-al-mondo-luniverso-verso-luno-e-la-poetica-del-ritorno/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2025-02-11T11:14:27Z",
+    "feed": "2025-02-11T11:14:27Z",
+    "sitemap": "2025-02-11T11:14:28Z",
+    "homepage": "2025-02-11T12:00:00Z"
+   },
+   "feed": "https://ilcipressobianco.it/feed/"
+  },
+  "clandestino": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-10T11:42:26Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "“Maniere nere” di Isabella Leardini",
+    "link": "https://www.rivistaclandestino.com/maniere-nere-isabella-leardini/"
+   },
+   "n90": 10,
+   "segnali": {
+    "wordpress": "2026-11-10T11:42:26Z",
+    "feed": "2026-11-10T11:42:26Z",
+    "sitemap": "2026-11-10T11:42:26Z",
+    "homepage": "2026-08-03T19:09:50Z"
+   },
+   "feed": "https://www.rivistaclandestino.com/feed/"
+  },
+  "clean": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-10-21T12:18:23Z",
+    "fonte": "feed",
+    "titolo": "Composizione n. 1 (terza parte)",
+    "link": "https://cleanrivista.wordpress.com/2026/10/21/composizione-n-1-terza-parte/",
+    "certezza": "alta"
+   },
+   "n90": 3,
+   "segnali": {
+    "feed": "2026-10-21T12:18:23Z",
+    "sitemap": "2026-11-05T06:11:26Z",
+    "homepage": "2026-10-21T12:00:00Z"
+   },
+   "feed": "https://cleanrivista.wordpress.com/feed/"
+  },
+  "colla": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "url_finale": "https://www.collacolla.org/",
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2025-07-16T21:43:19Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Diego De Bellis",
+    "link": "https://www.collacolla.org/?p=6052"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2025-07-16T21:43:19Z"
+   },
+   "feed": "https://www.collacolla.org/?feed=rss2"
+  },
+  "coven": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-12T11:26:26Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "INTERVISTA – ELENA VECCHI & GIORGIA BENEDETTA SONCIN",
+    "link": "https://www.covenriunito.com/intervista-a-le-madri-del-segno/"
+   },
+   "n90": 2,
+   "segnali": {
+    "wordpress": "2026-11-12T11:26:26Z",
+    "feed": "2026-11-12T11:26:26Z",
+    "sitemap": "2026-11-12T11:50:51Z",
+    "homepage": "2026-11-12T11:50:51Z"
+   },
+   "feed": "https://www.covenriunito.com/feed/"
+  },
+  "crack": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "[Errno 11001] getaddrinfo failed"
+  },
+  "crapula": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "url_finale": "https://www.crapula.it/",
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-13T18:59:20Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Berühmte Glücksspieler Warum Prominente das Casino lieben",
+    "link": "https://www.crapula.it/beruhmte-glucksspieler-warum-prominente-das-casino-lieben/"
+   },
+   "n90": 19,
+   "segnali": {
+    "wordpress": "2026-11-13T18:59:20Z",
+    "feed": "2026-11-13T18:59:20Z",
+    "homepage": "2026-11-13T12:00:00Z"
+   },
+   "feed": "https://www.crapula.it/feed/"
+  },
+  "criticaletteraria": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "blogger",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T06:00:00Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Talento, coraggio e una rivoluzione al femminile: “Le lupe di Wall Street” di Paulina Bren",
+    "link": "https://www.criticaletteraria.org/2026/11/paulina-bren-le-lupe-di-wall-street.html"
+   },
+   "n90": 25,
+   "n90_min": true,
+   "segnali": {
+    "feed": "2026-11-20T06:00:00Z",
+    "sitemap": "2026-11-20T06:00:00Z"
+   },
+   "feed": "https://www.criticaletteraria.org/feeds/posts/default"
+  },
+  "cronache-aldiqua": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "[Errno 11001] getaddrinfo failed"
+  },
+  "crunched": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-19T10:00:35Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Le riforestatrici | Gabrielle Filteau-Chiba",
+    "link": "https://www.crunched.it/leggere/libri/2193-le-riforestatrici-gabrielle-filteau-chiba.html"
+   },
+   "n90": 13,
+   "n90_min": true,
+   "segnali": {
+    "feed": "2026-11-19T10:00:35Z",
+    "homepage": "2026-11-19T10:00:35Z"
+   },
+   "feed": "https://www.crunched.it/?format=feed&type=rss"
+  },
+  "ctrl": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-10T10:05:49Z",
+    "fonte": "homepage",
+    "certezza": "stima"
+   },
+   "ultimo_certo": {
+    "data": "2023-07-24T16:20:29Z",
+    "fonte": "wordpress",
+    "titolo": "Nessun silenzio tra queste montagne",
+    "link": "https://www.ctrlmagazine.it/nessun-silenzio-tra-queste-montagne/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2023-07-24T16:20:29Z",
+    "feed": "2023-07-24T16:20:29Z",
+    "sitemap": "2023-07-28T14:39:59Z",
+    "homepage": "2026-11-10T10:05:49Z"
+   },
+   "feed": "https://www.ctrlmagazine.it/feed/"
+  },
+  "cucchiaio": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-14T07:21:26Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "SPESSORAMENTO",
+    "link": "https://www.ilcucchiaionellorecchio.it/2026/11/spessoramento/"
+   },
+   "n90": 181,
+   "segnali": {
+    "wordpress": "2026-11-14T07:21:26Z",
+    "feed": "2026-11-14T07:21:26Z",
+    "homepage": "2026-11-14T12:00:00Z"
+   },
+   "feed": "https://www.ilcucchiaionellorecchio.it/feed/"
+  },
+  "culturificio": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-18T08:00:00Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "“Il mito di Lilith” di Paolo Riberi",
+    "link": "https://culturificio.org/il-mito-di-lilith-di-paolo-riberi/"
+   },
+   "n90": 10,
+   "segnali": {
+    "wordpress": "2026-11-18T08:00:00Z",
+    "feed": "2026-11-18T08:00:00Z"
+   },
+   "feed": "https://culturificio.org/feed/"
+  },
+  "degrado": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-14T15:39:25Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "L’altissimo, la carne e il diavolo",
+    "link": "https://degradorivista.wordpress.com/2026/11/14/laltissimo-la-carne-e-il-diavolo/"
+   },
+   "n90": 1,
+   "segnali": {
+    "feed": "2026-11-14T15:39:25Z",
+    "sitemap": "2026-11-14T15:39:25Z",
+    "homepage": "2026-11-14T12:00:00Z"
+   },
+   "feed": "https://degradorivista.wordpress.com/feed/"
+  },
+  "distruttori": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "esito": "senza-date",
+   "segnali": {
+    "sitemap": "2026-10-31T00:00:00Z"
+   }
+  },
+  "donne-difettose": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "esito": "non-monitorata"
+  },
+  "doppiozero": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T02:10:00Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Hayao Miyazaki si racconta",
+    "link": "https://www.doppiozero.com/hayao-miyazaki-si-racconta"
+   },
+   "n90": 100,
+   "n90_min": true,
+   "segnali": {
+    "feed": "2026-11-20T02:10:00Z",
+    "sitemap": "2026-11-20T02:10:00Z",
+    "homepage": "2026-11-20T12:00:00Z"
+   },
+   "feed": "https://www.doppiozero.com/articoli-doppiozero/rss.xml"
+  },
+  "downtobaker": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-06T09:59:09Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Hints and Cheats. Un’antologia di racconti videoludici pubblicata da Le Lettere Scarlatte",
+    "link": "https://downtobaker.com/2026/11/06/hints-and-cheats-unantologia-di-racconti-videoludici-pubblicata-da-le-lettere-scarlatte/"
+   },
+   "n90": 5,
+   "segnali": {
+    "feed": "2026-11-06T09:59:09Z",
+    "sitemap": "2026-11-06T11:14:06Z",
+    "homepage": "2026-11-06T12:00:00Z"
+   },
+   "feed": "https://downtobaker.com/feed/"
+  },
+  "dude-mag": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-05-11T09:16:45Z",
+    "fonte": "sitemap",
+    "certezza": "stima",
+    "link": "https://www.dudemag.it/musica/ritratto-dell-artista-come-un-giovane-pharrell-williams/"
+   },
+   "ultimo_certo": {
+    "data": "2022-12-14T05:40:53Z",
+    "fonte": "wordpress",
+    "titolo": "La nostalgia si sta prendendo tutto, anche il futuro",
+    "link": "https://www.dudemag.it/2022/la-nostalgia-si-sta-prendendo-tutto-anche-il-futuro/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2022-12-14T05:40:53Z",
+    "feed": "2022-12-14T05:40:53Z",
+    "sitemap": "2026-05-11T09:16:45Z",
+    "homepage": "2022-12-13T21:38:52Z"
+   },
+   "feed": "https://www.dudemag.it/feed/"
+  },
+  "eccetera": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2025-01-12T08:52:54Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Armenia: trauma, cancellazione, resistenza culturale",
+    "link": "https://www.ecceteramagazine.it/blog/2025/01/12/armenia-trauma-cancellazione-resistenza-culturale/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2025-01-12T08:52:54Z",
+    "feed": "2025-01-12T08:52:54Z",
+    "sitemap": "2025-01-12T12:00:00Z",
+    "homepage": "2025-01-12T12:00:00Z"
+   },
+   "feed": "https://www.ecceteramagazine.it/feed/"
+  },
+  "eco-del-nulla": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-10-24T17:48:36Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Chi ha paura del diavolo queer | Lettere",
+    "link": "https://www.ecodelnulla.it/chi-ha-paura-del-diavolo-queer"
+   },
+   "n90": 3,
+   "segnali": {
+    "feed": "2026-10-24T17:48:36Z",
+    "homepage": "2026-09-24T21:07:25Z"
+   },
+   "feed": "https://www.ecodelnulla.it/rss"
+  },
+  "eisordi": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "[Errno 11001] getaddrinfo failed"
+  },
+  "enne2": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 200,
+   "esito": "senza-date"
+  },
+  "equivoco": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "RemoteDisconnected: Remote end closed connection without response"
+  },
+  "erbacce": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-16T15:44:21Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "La corruzione a Milano è 2.0",
+    "link": "https://www.erbacce.org/la-corruzione-a-milano-e-2-0/"
+   },
+   "n90": 41,
+   "segnali": {
+    "wordpress": "2026-11-16T15:44:21Z",
+    "feed": "2026-11-16T15:44:21Z",
+    "sitemap": "2026-11-18T11:10:13Z",
+    "homepage": "2026-11-16T15:44:21Z"
+   },
+   "feed": "https://www.erbacce.org/feed/"
+  },
+  "esordi-letterari": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "RemoteDisconnected: Remote end closed connection without response"
+  },
+  "estroverso": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T06:00:11Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "LE VIE DELL’AMICIZIA di Dario Borso",
+    "link": "https://www.lestroverso.it/le-vie-dellamicizia-di-dario-borso/"
+   },
+   "n90": 138,
+   "segnali": {
+    "wordpress": "2026-11-20T06:00:11Z",
+    "feed": "2026-11-20T06:00:11Z",
+    "sitemap": "2026-11-20T06:00:11Z",
+    "homepage": "2026-11-17T12:00:00Z"
+   },
+   "feed": "https://www.lestroverso.it/feed/"
+  },
+  "exlibris20": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T12:15:00Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Un viaggio alla scoperta di sé: trasformazione, relazioni e benessere",
+    "link": "https://www.exlibris20.it/14-cuori-silvia-battaglio-recensione/"
+   },
+   "n90": 81,
+   "segnali": {
+    "wordpress": "2026-11-20T12:15:00Z",
+    "feed": "2026-11-20T12:15:00Z",
+    "sitemap": "2026-11-20T12:15:00Z",
+    "homepage": "2026-11-20T12:00:00Z"
+   },
+   "feed": "https://www.exlibris20.it/feed/"
+  },
+  "fantastico": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "substack",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2023-02-13T00:00:00Z",
+    "fonte": "sitemap",
+    "certezza": "stima",
+    "link": "https://fantastico.substack.com/p/questo-e-un-arrivederci"
+   },
+   "ultimo_certo": {
+    "data": "2022-09-18T08:12:03Z",
+    "fonte": "feed",
+    "titolo": "Questo è un arrivederci",
+    "link": "https://fantastico.substack.com/p/questo-e-un-arrivederci"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2022-09-18T08:12:03Z",
+    "sitemap": "2023-02-13T00:00:00Z"
+   },
+   "feed": "https://fantastico.substack.com/feed"
+  },
+  "fillide": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "url_finale": "https://fillide.it/",
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-10-16T17:58:20Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Elenco delle collaboratrici e dei collaboratori del n. 31",
+    "link": "https://fillide.it/elenco-delle-collaboratrici-e-dei-collaboratori-del-n-31/"
+   },
+   "n90": 23,
+   "segnali": {
+    "wordpress": "2026-10-16T17:58:20Z",
+    "feed": "2026-10-16T17:58:20Z",
+    "sitemap": "2026-10-19T14:27:05Z"
+   },
+   "feed": "https://fillide.it/feed/"
+  },
+  "fissando": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-18T17:51:31Z",
+    "fonte": "sitemap",
+    "certezza": "stima",
+    "link": "https://www.fissandoinvoltoilgelo.it/2026/11/07/gruppo-93-uno-studio/"
+   },
+   "ultimo_certo": {
+    "data": "2026-11-07T11:59:35Z",
+    "fonte": "wordpress",
+    "titolo": "GRUPPO 93 – Uno studio",
+    "link": "https://www.fissandoinvoltoilgelo.it/2026/11/07/gruppo-93-uno-studio/"
+   },
+   "n90": 11,
+   "segnali": {
+    "wordpress": "2026-11-07T11:59:35Z",
+    "feed": "2026-11-07T11:59:35Z",
+    "sitemap": "2026-11-18T17:51:31Z",
+    "homepage": "2026-11-18T17:51:31Z"
+   },
+   "feed": "https://www.fissandoinvoltoilgelo.it/feed/"
+  },
+  "flaneri": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2023-03-03T10:00:48Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Cantastorie e imperatori",
+    "link": "https://www.flaneri.com/2023/03/03/kalpa-imperial-gorodischer-recensione/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2023-03-03T10:00:48Z",
+    "feed": "2023-03-03T10:00:48Z",
+    "sitemap": "2022-12-15T10:42:16Z",
+    "homepage": "2023-03-03T12:00:00Z"
+   },
+   "feed": "https://www.flaneri.com/feed/"
+  },
+  "fuori-asse": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "url_finale": "https://www.cooperativaletteraria.it/",
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-17T19:21:34Z",
+    "fonte": "sitemap",
+    "certezza": "stima",
+    "link": "https://www.cooperativaletteraria.it/2026/10/31/art-e-libri-scrittrici-trame-di-parole-fili-di-storie/"
+   },
+   "ultimo_certo": {
+    "data": "2026-10-31T01:29:07Z",
+    "fonte": "wordpress",
+    "titolo": "Art e Libri: Scrittrici – Trame di parole, fili di storie",
+    "link": "https://www.cooperativaletteraria.it/2026/10/31/art-e-libri-scrittrici-trame-di-parole-fili-di-storie/"
+   },
+   "n90": 18,
+   "segnali": {
+    "wordpress": "2026-10-31T01:29:07Z",
+    "feed": "2026-10-31T01:29:07Z",
+    "sitemap": "2026-11-17T19:21:34Z",
+    "homepage": "2026-10-31T12:00:00Z"
+   },
+   "feed": "https://www.cooperativaletteraria.it/feed/"
+  },
+  "fuoripunto": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2025-11-23T08:24:49Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Io e te",
+    "link": "https://fuoripunto.it/2025/11/io-e-te/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2025-11-23T08:24:49Z",
+    "feed": "2025-11-23T08:24:49Z",
+    "sitemap": "2025-11-23T08:24:49Z",
+    "homepage": "2025-11-23T12:00:00Z"
+   },
+   "feed": "https://fuoripunto.it/feed/"
+  },
+  "galapagos": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 200,
+   "esito": "senza-date"
+  },
+  "gammm": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-16T10:00:57Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "ebook: esecuzione 2 / andrea capodimonte. 2026",
+    "link": "https://gammm.org/2026/11/16/ebook-esecuzione-2-andrea-capodimonte-2026/"
+   },
+   "n90": 6,
+   "segnali": {
+    "feed": "2026-11-16T10:00:57Z",
+    "sitemap": "2026-11-16T10:03:00Z",
+    "homepage": "2026-11-16T12:00:00Z"
+   },
+   "feed": "https://gammm.org/feed/"
+  },
+  "gazzetta-racconti": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2024-12-19T14:06:10Z",
+    "fonte": "wordpress",
+    "titolo": "Hello world!",
+    "link": "https://www.lagazzettadeiracconti.it/index.php/2024/12/19/hello-world/",
+    "certezza": "alta"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2024-12-19T14:06:10Z",
+    "feed": "2024-12-19T14:06:10Z",
+    "sitemap": "2026-10-21T10:54:44Z",
+    "homepage": "2026-10-04T12:00:00Z"
+   },
+   "feed": "https://www.lagazzettadeiracconti.it/index.php/feed/"
+  },
+  "gelo": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-09T09:55:03Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Racconti | La gazza blu",
+    "link": "https://www.rivistagelo.com/post/racconti-la-gazza-blu"
+   },
+   "n90": 5,
+   "segnali": {
+    "feed": "2026-11-09T09:55:03Z",
+    "sitemap": "2026-11-09T00:00:00Z"
+   },
+   "feed": "https://www.rivistagelo.com/blog-feed.xml"
+  },
+  "giap": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 302,
+   "esito": "irraggiungibile"
+  },
+  "grado-zero": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2025-12-21T23:16:25Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Le 100 migliori canzoni del 2025",
+    "link": "https://www.rivistagradozero.com/2025/12/22/le-100-migliori-canzoni-del-2025/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2025-12-21T23:16:25Z",
+    "feed": "2025-12-21T23:16:25Z",
+    "sitemap": "2025-12-22T13:40:49Z",
+    "homepage": "2025-12-22T13:40:49Z"
+   },
+   "feed": "https://www.rivistagradozero.com/feed/"
+  },
+  "grande-kalma": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-10-01T14:26:51Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Prosciutto nei tramezzini di Raffaele Cars",
+    "link": "https://grandecalma.com/2026/10/01/prosciutto-nei-tramezzini-di-raffaele-cars/"
+   },
+   "n90": 2,
+   "segnali": {
+    "feed": "2026-10-01T14:26:51Z",
+    "sitemap": "2026-10-01T14:26:51Z",
+    "homepage": "2026-10-01T14:26:51Z"
+   },
+   "feed": "https://grandecalma.com/feed/"
+  },
+  "grendel": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 200,
+   "esito": "senza-date"
+  },
+  "il-fuco": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2021-02-06T12:01:00Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Teorie che paiono prodigi",
+    "link": "https://ilfucorivista.wordpress.com/2021/02/06/teorie-che-paiono-prodigi/"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2021-02-06T12:01:00Z",
+    "sitemap": "2021-02-06T12:01:00Z",
+    "homepage": "2021-02-06T12:00:00Z"
+   },
+   "feed": "https://ilfucorivista.wordpress.com/feed/"
+  },
+  "il-libraio": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T10:20:35Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Amore, misteri e leggerezza: tanti libri “romcozy” consigliati",
+    "link": "https://www.illibraio.it/news/booktok/romcozy-1452258/"
+   },
+   "n90": 344,
+   "segnali": {
+    "wordpress": "2026-11-20T10:20:35Z",
+    "feed": "2026-11-20T08:10:17Z",
+    "sitemap": "2026-11-19T13:28:41Z",
+    "homepage": "2025-03-14T14:59:56Z"
+   },
+   "feed": "https://www.illibraio.it/feed/"
+  },
+  "il-randagio": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-19T12:44:16Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Diego e Margherita intervistano il Signor Pangolino, di Cinzia Milite",
+    "link": "https://ilrandagiorivista.com/2026/11/19/diego-e-margherita-intervistano-il-signor-pangolino-di-cinzia-milite/"
+   },
+   "n90": 67,
+   "segnali": {
+    "wordpress": "2026-11-19T12:44:16Z",
+    "feed": "2026-11-19T12:44:16Z",
+    "sitemap": "2026-11-19T12:44:17Z",
+    "homepage": "2026-11-19T12:00:00Z"
+   },
+   "feed": "https://ilrandagiorivista.com/feed/"
+  },
+  "il-timoniere": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "[Errno 11001] getaddrinfo failed"
+  },
+  "imperfetta-ellisse": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-18T16:31:50Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Cristina Simoncini – Linea di mira",
+    "link": "https://imperfettaellisse.it/archives/5204"
+   },
+   "n90": 9,
+   "segnali": {
+    "wordpress": "2026-11-18T16:31:50Z",
+    "feed": "2026-11-18T16:31:50Z",
+    "homepage": "2026-11-18T16:31:50Z"
+   },
+   "feed": "https://imperfettaellisse.it/feed"
+  },
+  "in-allarmata-radura": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-19T05:00:00Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Dieci centesimi per Leonard Cohen",
+    "link": "https://inallarmataradura.com/2026/11/19/dieci-centesimi-per-leonard-cohen/"
+   },
+   "n90": 7,
+   "segnali": {
+    "feed": "2026-11-19T05:00:00Z",
+    "sitemap": "2026-11-19T10:30:45Z"
+   },
+   "feed": "https://inallarmataradura.com/feed/"
+  },
+  "in-fuga-bocciofila": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-17T11:05:45Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Paris, Texas | Notturno e tamburo, la vera storia di David Stern",
+    "link": "https://www.infugadallabocciofila.it/paris-texas-notturno-e-tamburo-la-vera-storia-di-david-stern/?utm_source=rss&utm_medium=rss&utm_campaign=paris-texas-notturno-e-tamburo-la-vera-storia-di-david-stern"
+   },
+   "n90": 10,
+   "n90_min": true,
+   "segnali": {
+    "feed": "2026-11-17T11:05:45Z",
+    "sitemap": "2019-09-23T16:32:23Z",
+    "homepage": "2026-11-17T12:00:00Z"
+   },
+   "feed": "https://www.infugadallabocciofila.it/feed/"
+  },
+  "indice": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 200,
+   "esito": "senza-date"
+  },
+  "indiscreto": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "RemoteDisconnected: Remote end closed connection without response"
+  },
+  "inkroci": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "url_finale": "https://www.inkroci.it/racconti-brevi/",
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T00:07:06Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Martha",
+    "link": "https://www.inkroci.it/racconti-brevi/recensioni-film-recensioni-libri-recensioni-musica-recensioni-fumetti-graphic-novel/making-movies-cinema-recensioni/martha-recensione-film-rainer-werner-fassbinder.html"
+   },
+   "n90": 102,
+   "segnali": {
+    "wordpress": "2026-11-20T00:07:06Z",
+    "feed": "2026-11-20T00:07:06Z",
+    "homepage": "2009-04-24T12:00:00Z"
+   },
+   "feed": "https://www.inkroci.it/racconti-brevi/feed"
+  },
+  "inquieto": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-09-15T07:00:20Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "La sorella minore",
+    "link": "https://www.linquieto.it/minore/"
+   },
+   "n90": 4,
+   "segnali": {
+    "wordpress": "2026-09-15T07:00:20Z",
+    "feed": "2026-09-15T07:00:20Z",
+    "sitemap": "2026-09-15T07:00:37Z",
+    "homepage": "2026-09-15T07:00:37Z"
+   },
+   "feed": "https://www.linquieto.it/feed/"
+  },
+  "interno-poesia": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "RemoteDisconnected: Remote end closed connection without response"
+  },
+  "inutile": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2023-12-20T09:23:11Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Quella volta che ho incontrato Michael Keaton",
+    "link": "https://rivista.inutile.eu/2023/12/quella-volta-che-ho-incontrato-michael-keaton/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2023-12-20T09:23:11Z",
+    "homepage": "2023-12-20T09:23:11Z"
+   }
+  },
+  "inverso": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-18T13:06:38Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Maria Oppo | Anche tu hai quella piccola malattia",
+    "link": "https://poesiainverso.com/2026/11/18/maria-oppo-anche-tu-hai-quella-piccola-malattia/"
+   },
+   "n90": 43,
+   "segnali": {
+    "wordpress": "2026-11-18T13:06:38Z",
+    "feed": "2026-11-18T13:06:38Z",
+    "sitemap": "2026-04-23T08:47:07Z",
+    "homepage": "2026-11-18T13:06:38Z"
+   },
+   "feed": "https://poesiainverso.com/feed/"
+  },
+  "ircocervo": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-19T08:00:00Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Peripezie surreali in un supermercato cinese",
+    "link": "https://ilrifugiodellircocervo.com/2026/11/19/peripezie-surreali-in-un-supermercato-cinese/"
+   },
+   "n90": 13,
+   "segnali": {
+    "feed": "2026-11-19T08:00:00Z",
+    "sitemap": "2026-11-18T13:19:48Z",
+    "homepage": "2026-11-19T12:00:00Z"
+   },
+   "feed": "https://ilrifugiodellircocervo.com/feed/"
+  },
+  "irde": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2023-11-26T05:00:05Z",
+    "fonte": "wordpress",
+    "titolo": "Edoardo Sanguineti e Tel Quel: verso un’avanguardia ideologizzata – Simone Mazzola",
+    "link": "https://www.irdejournal.net/edoardo-sanguineti-e-tel-quel-verso-unavanguardia-ideologizzata-simone-mazzola/",
+    "certezza": "alta"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2023-11-26T05:00:05Z",
+    "feed": "2023-11-26T05:00:05Z",
+    "sitemap": "2024-06-20T19:04:18Z",
+    "homepage": "2026-11-20T12:00:00Z"
+   },
+   "feed": "https://www.irdejournal.net/feed/"
+  },
+  "irrequieto": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"
+  },
+  "italian-review": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T07:00:00Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "CIRO GRILLO IN QUALITÀ DI UOMO",
+    "link": "https://www.theitalianreview.com/ciro-grillo-in-qualita-di-uomo/"
+   },
+   "n90": 33,
+   "segnali": {
+    "wordpress": "2026-11-20T07:00:00Z",
+    "feed": "2026-11-20T07:00:00Z",
+    "sitemap": "2026-11-20T07:00:00Z",
+    "homepage": "2023-10-07T12:00:00Z"
+   },
+   "feed": "https://www.theitalianreview.com/feed/"
+  },
+  "italiansbookitbetter": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-15T10:36:03Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "La difficoltà di trovare un titolo a questo pezzo",
+    "link": "https://italiansbookitbetter.it/2026/11/15/la-difficolta-di-trovare-un-titolo-a-questo-pezzo/"
+   },
+   "n90": 1,
+   "segnali": {
+    "feed": "2026-11-15T10:36:03Z",
+    "sitemap": "2026-11-15T10:36:03Z",
+    "homepage": "2026-11-15T12:00:00Z"
+   },
+   "feed": "https://italiansbookitbetter.it/feed/"
+  },
+  "kairos": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-19T11:33:57Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Nell’ombra: intervista a Connie Dentice",
+    "link": "https://www.kairosrivista.it/nellombra-intervista-a-connie-dentice/"
+   },
+   "n90": 5,
+   "segnali": {
+    "wordpress": "2026-11-19T11:33:57Z",
+    "feed": "2026-11-19T11:33:57Z",
+    "sitemap": "2026-11-19T11:33:57Z",
+    "homepage": "2026-08-10T19:36:24Z"
+   },
+   "feed": "https://www.kairosrivista.it/feed/"
+  },
+  "krill": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-07-13T09:53:57Z",
+    "fonte": "wordpress",
+    "titolo": "Conosco un posto nel mio cuore dove tira sempre il vento",
+    "link": "https://krillbooks.com/conosco-un-posto-nel-mio-cuore-dove-tira-sempre-il-vento/",
+    "certezza": "alta"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2026-07-13T09:53:57Z",
+    "feed": "2026-07-13T09:53:57Z",
+    "sitemap": "2026-11-18T10:18:26Z",
+    "homepage": "2026-11-16T18:58:37Z"
+   },
+   "feed": "https://krillbooks.com/feed/"
+  },
+  "la-seppia": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-09T14:44:15Z",
+    "fonte": "homepage",
+    "certezza": "stima"
+   },
+   "ultimo_certo": {
+    "data": "2026-06-08T15:06:20Z",
+    "fonte": "wordpress",
+    "titolo": "Il tenue boato",
+    "link": "https://www.laseppia.it/2026/06/08/il-tenue-boato/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2026-06-08T15:06:20Z",
+    "feed": "2026-06-08T15:06:20Z",
+    "sitemap": "2026-06-24T08:47:10Z",
+    "homepage": "2026-11-09T14:44:15Z"
+   },
+   "feed": "https://www.laseppia.it/feed/"
+  },
+  "la-testata": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 503,
+   "esito": "irraggiungibile"
+  },
+  "laboratori-poesia": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-09T16:28:08Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Restituzione – Ilaria Palomba",
+    "link": "https://www.laboratoripoesia.it/restituzione-ilaria-palomba/"
+   },
+   "n90": 34,
+   "segnali": {
+    "wordpress": "2026-11-09T16:28:08Z",
+    "feed": "2026-11-09T16:28:08Z",
+    "sitemap": "2026-11-09T16:28:08Z",
+    "homepage": "2026-01-06T11:53:32Z"
+   },
+   "feed": "https://www.laboratoripoesia.it/feed/"
+  },
+  "lahar": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "_ssl.c:1063: The handshake operation timed out"
+  },
+  "laltrove": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T08:22:25Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Il passo storto dell’amore. Su “Dell’amore il fallimento e altri passi di danza» di Levante | L’Altrove",
+    "link": "https://www.laltroveappuntidipoesia.com/2026/11/20/il-passo-storto-dellamore-su-dellamore-il-fallimento-e-altri-passi-di-danza-di-levante-laltrove/"
+   },
+   "n90": 39,
+   "segnali": {
+    "wordpress": "2026-11-20T08:22:25Z",
+    "feed": "2026-11-20T08:22:25Z",
+    "sitemap": "2026-11-20T08:26:55Z",
+    "homepage": "2026-11-20T12:00:00Z"
+   },
+   "feed": "https://www.laltroveappuntidipoesia.com/feed/"
+  },
+  "lankenauta": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-18T21:41:21Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "TORMENTA",
+    "link": "https://www.lankenauta.it/?p=25769"
+   },
+   "n90": 3,
+   "segnali": {
+    "wordpress": "2026-11-18T21:41:21Z",
+    "feed": "2026-11-18T21:41:21Z"
+   },
+   "feed": "https://www.lankenauta.it/?feed=rss2"
+  },
+  "larosainpiu": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-01T06:00:00Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Valentina Colonna – Poesie da “Nelle radici”",
+    "link": "https://larosainpiu.org/2026/11/01/valentina-colonna-poesie-da-nelle-radici/"
+   },
+   "n90": 14,
+   "segnali": {
+    "feed": "2026-11-01T06:00:00Z",
+    "sitemap": "2026-10-17T13:55:42Z",
+    "homepage": "2026-11-01T12:00:00Z"
+   },
+   "feed": "https://larosainpiu.org/feed/"
+  },
+  "lavoro-culturale": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2022-03-25T17:19:55Z",
+    "fonte": "sitemap",
+    "certezza": "stima",
+    "link": "https://www.lavoroculturale.org/un-cammino-in-salita/emidio-di-treviri/2022/"
+   },
+   "ultimo_certo": {
+    "data": "2022-02-07T06:00:01Z",
+    "fonte": "wordpress",
+    "titolo": "La comunità necessaria nella tragedia",
+    "link": "https://www.lavoroculturale.org/la-comunita-necessaria-nella-tragedia/anna-rizzo/2022/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2022-02-07T06:00:01Z",
+    "feed": "2022-02-07T06:00:01Z",
+    "sitemap": "2022-03-25T17:19:55Z",
+    "homepage": "2022-02-07T12:00:00Z"
+   },
+   "feed": "https://www.lavoroculturale.org/feed/"
+  },
+  "layout": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2025-10-30T09:22:33Z",
+    "fonte": "wordpress",
+    "titolo": "Blocchiamo tutto, davvero – Stella Poli",
+    "link": "https://www.layoutmagazine.it/giornata-di-movimento-blocchiamo-tutto/",
+    "certezza": "alta"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2025-10-30T09:22:33Z",
+    "feed": "2025-10-30T09:22:33Z",
+    "sitemap": "2025-11-12T10:04:25Z",
+    "homepage": "2025-09-20T09:06:44Z"
+   },
+   "feed": "https://www.layoutmagazine.it/feed/"
+  },
+  "leggendaria": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2025-12-05T17:59:46Z",
+    "fonte": "homepage",
+    "certezza": "stima"
+   },
+   "ultimo_certo": {
+    "data": "2021-02-25T15:09:06Z",
+    "fonte": "wordpress",
+    "titolo": "Tutte le ragazze fuori – il video dell’incontro",
+    "link": "https://leggendaria.it/tutte-le-ragazze-fuori-il-video-dellincontro/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2021-02-25T15:09:06Z",
+    "feed": "2021-02-25T15:09:06Z",
+    "sitemap": "2022-07-31T15:42:44Z",
+    "homepage": "2025-12-05T17:59:46Z"
+   },
+   "feed": "https://leggendaria.it/feed/"
+  },
+  "letterate": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-19T10:56:29Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "DOVE SCRIVI quando scrivi 15. Io, Giovanni e il fischietto",
+    "link": "https://www.letteratemagazine.it/2026/11/19/dove-scrivi-quando-scrivi-15-io-giovanni-e-il-fischietto/"
+   },
+   "n90": 28,
+   "segnali": {
+    "wordpress": "2026-11-19T10:56:29Z",
+    "feed": "2026-11-19T10:56:29Z",
+    "sitemap": "2026-11-19T10:56:29Z",
+    "homepage": "2026-11-19T12:00:00Z"
+   },
+   "feed": "https://www.letteratemagazine.it/feed/"
+  },
+  "letteratura-e-noi": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "url_finale": "https://laletteraturaenoi.it/",
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T06:00:00Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Inchiesta “A scuola con gli autori”/2: “Dove non mi hai portata” di Maria Grazia Calandrone",
+    "link": "https://laletteraturaenoi.it/2026/11/20/inchiesta-a-scuola-con-gli-autori-2-dove-non-mi-hai-portata-di-maria-grazia-calandrone/"
+   },
+   "n90": 48,
+   "segnali": {
+    "wordpress": "2026-11-20T06:00:00Z",
+    "sitemap": "2026-11-18T20:39:27Z",
+    "homepage": "2026-11-20T12:00:00Z"
+   }
+  },
+  "lettore-di-fantasia": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-15T14:49:19Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Numero 89",
+    "link": "https://www.illettoredifantasia.it/numero/89/"
+   },
+   "n90": 36,
+   "segnali": {
+    "feed": "2026-11-15T14:49:19Z",
+    "homepage": "2026-06-07T21:05:01Z"
+   },
+   "feed": "https://www.illettoredifantasia.it/sitemap.rss"
+  },
+  "libri-degli-altri": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-06-12T07:15:04Z",
+    "fonte": "feed",
+    "titolo": "Apnea+ [apprendistato di editing]",
+    "link": "https://ilibrideglialtri.com/2026/06/12/apnea-apprendistato-di-editing/",
+    "certezza": "alta"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2026-06-12T07:15:04Z",
+    "sitemap": "2026-09-18T07:59:36Z",
+    "homepage": "2026-06-11T12:00:00Z"
+   },
+   "feed": "https://ilibrideglialtri.com/feed/"
+  },
+  "limina": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T12:14:03Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Manomissione di Domenico Conoscenti",
+    "link": "https://www.liminarivista.it/comma-22/manomissione-di-domenico-conoscenti/"
+   },
+   "n90": 71,
+   "segnali": {
+    "wordpress": "2026-11-20T12:14:03Z",
+    "feed": "2026-11-20T12:14:03Z",
+    "sitemap": "2026-11-20T12:14:04Z",
+    "homepage": "2025-06-19T17:56:56Z"
+   },
+   "feed": "https://www.liminarivista.it/feed/"
+  },
+  "linoleum": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-19T10:29:36Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Il vincitore",
+    "link": "https://www.linoleum.blog/il_vincitore/"
+   },
+   "n90": 2,
+   "segnali": {
+    "wordpress": "2026-11-19T10:29:36Z",
+    "feed": "2026-11-19T10:29:36Z",
+    "sitemap": "2026-11-19T10:29:36Z",
+    "homepage": "2026-11-19T10:29:36Z"
+   },
+   "feed": "https://follow.it/linoleum-progetto-letterario-dedicato-alla-narrativa-breve/rss"
+  },
+  "lopsiconauta": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "[Errno 11001] getaddrinfo failed"
+  },
+  "lucialibri": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T09:20:45Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Stefania Aphel Barzini, la casa racconta le sue protagoniste…",
+    "link": "https://www.lucialibri.it/2026/11/20/stefania-aphel-barzini-la-casa/"
+   },
+   "n90": 169,
+   "segnali": {
+    "wordpress": "2026-11-20T09:20:45Z",
+    "feed": "2026-11-20T09:20:45Z",
+    "sitemap": "2026-11-20T09:20:45Z",
+    "homepage": "2026-11-20T12:00:00Z"
+   },
+   "feed": "https://www.lucialibri.it/feed/"
+  },
+  "lucy": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T12:55:49Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Oggetti della disobbedienza: che storie hanno i simboli delle proteste",
+    "link": "https://lucysullacultura.com/oggetti-della-disobbedienza-che-storie-hanno-i-simboli-delle-proteste/"
+   },
+   "n90": 145,
+   "segnali": {
+    "wordpress": "2026-11-20T12:55:49Z",
+    "feed": "2026-11-20T12:55:49Z",
+    "sitemap": "2026-11-20T12:55:50Z",
+    "homepage": "2026-11-13T16:39:00Z"
+   },
+   "feed": "https://lucysullacultura.com/feed/"
+  },
+  "lunario": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "RemoteDisconnected: Remote end closed connection without response"
+  },
+  "lupe": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-05-22T17:11:37Z",
+    "fonte": "sitemap",
+    "certezza": "stima",
+    "link": "https://luperivista.it/rivista/il-segreto-del-male/"
+   },
+   "ultimo_certo": {
+    "data": "2025-07-22T21:13:43Z",
+    "fonte": "wordpress",
+    "titolo": "Il bianco in ogni macchia scura. Intervista a Catherine Foulkrod | Lupe",
+    "link": "https://luperivista.it/2025/07/22/il-bianco-in-ogni-macchia-scura-intervista-a-catherine-foulkrod-lupe/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2025-07-22T21:13:43Z",
+    "feed": "2025-07-22T21:13:43Z",
+    "sitemap": "2026-05-22T17:11:37Z"
+   },
+   "feed": "https://luperivista.it/feed/"
+  },
+  "magma": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T06:48:00Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Machiavelli e il nostro tempo: l’ultima lezione di Corrado Augias",
+    "link": "https://www.magmamag.it/luomo-che-invento-la-politica-corrado-augias/"
+   },
+   "n90": 53,
+   "segnali": {
+    "wordpress": "2026-11-20T06:48:00Z",
+    "feed": "2026-11-20T06:48:00Z",
+    "sitemap": "2026-11-19T22:01:26Z",
+    "homepage": "2026-11-19T12:00:00Z"
+   },
+   "feed": "https://www.magmamag.it/feed/"
+  },
+  "malgrado-le-mosche": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "url_finale": "https://www.malgradolemosche.com/",
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-17T09:00:00Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "La casa",
+    "link": "https://www.malgradolemosche.com/2026/11/la-casa-2/"
+   },
+   "n90": 14,
+   "segnali": {
+    "wordpress": "2026-11-17T09:00:00Z",
+    "feed": "2026-11-17T09:00:00Z",
+    "sitemap": "2026-11-17T09:42:43Z"
+   },
+   "feed": "https://www.malgradolemosche.com/feed/"
+  },
+  "mangialibri": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "RemoteDisconnected: Remote end closed connection without response"
+  },
+  "maremosso": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "esito": "senza-date",
+   "segnali": {
+    "sitemap": "2024-06-12T08:58:45Z",
+    "homepage": "2026-11-20T12:00:00Z"
+   }
+  },
+  "margutte": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-19T06:29:43Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Leopardi e la scienza (IV)",
+    "link": "https://www.margutte.com/leopardi-e-la-scienza-iv/"
+   },
+   "n90": 10,
+   "n90_min": true,
+   "segnali": {
+    "feed": "2026-11-19T06:29:43Z",
+    "homepage": "2015-03-18T12:00:00Z"
+   },
+   "feed": "https://www.margutte.com/feed/"
+  },
+  "marvin": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2023-12-18T08:36:34Z",
+    "fonte": "homepage",
+    "certezza": "stima"
+   },
+   "ultimo_certo": {
+    "data": "2023-09-18T08:59:55Z",
+    "fonte": "wordpress",
+    "titolo": "Tutto pur di mantenere viva quella fiamma",
+    "link": "https://marvinrivista.it/index.php/2023/09/18/tutto-pur-di-mantenere-viva-quella-fiamma/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2023-09-18T08:59:55Z",
+    "feed": "2023-09-18T08:59:55Z",
+    "sitemap": "2023-09-18T12:00:00Z",
+    "homepage": "2023-12-18T08:36:34Z"
+   },
+   "feed": "https://marvinrivista.it/index.php/feed/"
+  },
+  "medusa": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 410,
+   "esito": "irraggiungibile"
+  },
+  "menabo": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 200,
+   "esito": "senza-date"
+  },
+  "metamorphosis": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T07:54:07Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "La fine",
+    "link": "https://metamorphosisrivista.com/2026/11/20/la-fine/"
+   },
+   "n90": 11,
+   "segnali": {
+    "feed": "2026-11-20T07:54:07Z",
+    "sitemap": "2026-11-20T08:08:44Z",
+    "homepage": "2026-11-20T12:00:00Z"
+   },
+   "feed": "https://metamorphosisrivista.com/feed/"
+  },
+  "metatron": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-05-29T13:03:47Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Francesco Mattioni, Il coro delle cose inconcluse",
+    "link": "https://metatron7772.wordpress.com/2026/05/29/francesco-mattioni-il-coro-delle-cose-inconcluse/"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2026-05-29T13:03:47Z",
+    "sitemap": "2026-05-29T13:03:47Z",
+    "homepage": "2026-05-29T12:00:00Z"
+   },
+   "feed": "https://metatron7772.wordpress.com/feed/"
+  },
+  "micorrize": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-10T09:27:01Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Blu 1204",
+    "link": "https://www.micorrizelitlab.it/2026/11/10/blu-1204/"
+   },
+   "n90": 6,
+   "segnali": {
+    "wordpress": "2026-11-10T09:27:01Z",
+    "feed": "2026-11-10T09:27:01Z",
+    "homepage": "2026-11-10T12:00:00Z"
+   },
+   "feed": "https://www.micorrizelitlab.it/feed/"
+  },
+  "minima-moralia": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "url_finale": "https://minimaetmoralia.it/",
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T13:51:30Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "“Minori dentro” di Alberto Nettuno: un estratto",
+    "link": "https://minimaetmoralia.it/attualita/minori-dentro-di-alberto-nettuno-un-estratto/"
+   },
+   "n90": 73,
+   "segnali": {
+    "wordpress": "2026-11-20T13:51:30Z",
+    "feed": "2026-11-20T13:51:30Z",
+    "sitemap": "2026-11-20T13:51:31Z",
+    "homepage": "2026-11-20T12:56:32Z"
+   },
+   "feed": "https://minimaetmoralia.it/feed/"
+  },
+  "mirino": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2025-07-04T13:09:51Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "GEDICHT – Ianus Pravo",
+    "link": "https://mirinolitblog.wordpress.com/2025/07/04/gedicht-ianus-pravo/"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2025-07-04T13:09:51Z",
+    "sitemap": "2025-07-04T13:09:51Z",
+    "homepage": "2025-07-04T12:00:00Z"
+   },
+   "feed": "https://mirinolitblog.wordpress.com/feed/"
+  },
+  "mondo-o-niente": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2022-07-29T09:02:57Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Fratelli. Viaggio al termine dell’Africa",
+    "link": "https://www.ilmondooniente.it/fratelli-viaggio-al-termine-dellafrica/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2022-07-29T09:02:57Z",
+    "feed": "2022-07-29T09:02:57Z",
+    "sitemap": "2022-07-29T10:06:39Z",
+    "homepage": "2022-07-29T12:00:00Z"
+   },
+   "feed": "https://www.ilmondooniente.it/feed/"
+  },
+  "morel": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T06:51:56Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "La resa. Dentro la crisi del maschio. Dialogo con Lorenzo Misuraca",
+    "link": "https://www.vocidallisola.it/2026/11/20/la-resa-dentro-la-crisi-del-maschio-dialogo-con-lorenzo-misuraca/"
+   },
+   "n90": 38,
+   "segnali": {
+    "wordpress": "2026-11-20T06:51:56Z",
+    "feed": "2026-11-20T06:51:56Z",
+    "sitemap": "2026-11-20T09:28:05Z",
+    "homepage": "2026-11-20T12:00:00Z"
+   },
+   "feed": "https://www.vocidallisola.it/feed/"
+  },
+  "morte-per-acqua": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-18T09:21:10Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Il latte dello Stato – Edoardo Mosiewicz",
+    "link": "https://lamorteperacqua.wordpress.com/2026/11/18/il-latte-dello-stato-edoardo-mosiewicz/"
+   },
+   "n90": 9,
+   "segnali": {
+    "feed": "2026-11-18T09:21:10Z",
+    "sitemap": "2026-11-18T09:21:11Z",
+    "homepage": "2026-11-18T12:00:00Z"
+   },
+   "feed": "https://lamorteperacqua.wordpress.com/feed/"
+  },
+  "mosse-di-seppia": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "[Errno 11001] getaddrinfo failed"
+  },
+  "multiperso": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2025-12-02T09:22:25Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "il multiperso non",
+    "link": "https://multiperso.wordpress.com/2025/12/02/il-multiperso-non/"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2025-12-02T09:22:25Z",
+    "sitemap": "2025-12-02T09:22:25Z",
+    "homepage": "2025-12-02T12:00:00Z"
+   },
+   "feed": "https://multiperso.wordpress.com/feed/"
+  },
+  "muse-inquiete": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "RemoteDisconnected: Remote end closed connection without response"
+  },
+  "nabu": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-06T18:00:47Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "“Un breve soggiorno all’inferno” di Steven L. Peck",
+    "link": "https://nabustorie.art/2026/11/06/un-breve-soggiorno-allinferno-di-steven-l-peck/"
+   },
+   "n90": 7,
+   "segnali": {
+    "feed": "2026-11-06T18:00:47Z",
+    "sitemap": "2026-11-06T18:03:16Z",
+    "homepage": "2026-11-06T12:00:00Z"
+   },
+   "feed": "https://nabustorie.art/feed/"
+  },
+  "nadja": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 200,
+   "piattaforma": "wix",
+   "esito": "senza-date"
+  },
+  "narrandom": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T08:21:00Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "La biblioteca sul mare",
+    "link": "https://www.narrandom.it/2026/11/20/la-biblioteca-sul-mare/"
+   },
+   "n90": 14,
+   "segnali": {
+    "wordpress": "2026-11-20T08:21:00Z",
+    "feed": "2026-11-20T08:21:00Z",
+    "sitemap": "2026-11-16T08:13:55Z",
+    "homepage": "2026-11-20T12:00:00Z"
+   },
+   "feed": "https://www.narrandom.it/feed/"
+  },
+  "nazione-indiana": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T06:00:27Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Les nouveaux réalistes: Nicoló Tonazzini",
+    "link": "https://www.nazioneindiana.com/2026/11/20/les-nouveaux-realistes-nicolo-tonazzini-2/"
+   },
+   "n90": 105,
+   "segnali": {
+    "wordpress": "2026-11-20T06:00:27Z",
+    "feed": "2026-11-20T06:00:27Z",
+    "sitemap": "2008-12-08T11:45:53Z",
+    "homepage": "2026-11-20T12:00:00Z"
+   },
+   "feed": "https://www.nazioneindiana.com/feed/"
+  },
+  "neobar": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T13:08:03Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Sylvia Plath e il veleno della “Gentilezza”",
+    "link": "https://neobar.org/2026/11/20/sylvia-plath-e-il-veleno-della-gentilezza/"
+   },
+   "n90": 11,
+   "n90_min": true,
+   "segnali": {
+    "feed": "2026-11-20T13:08:03Z",
+    "sitemap": "2026-11-20T13:08:03Z",
+    "homepage": "2026-11-20T12:00:00Z"
+   },
+   "feed": "https://neobar.org/feed/"
+  },
+  "neutopia": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "[Errno 11001] getaddrinfo failed"
+  },
+  "nido-di-gazza": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "senza-date",
+   "segnali": {
+    "sitemap": "2026-11-15T20:57:23Z"
+   }
+  },
+  "niederngasse": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T09:08:25Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "🎄 𝗜𝗟 𝗡𝗔𝗧𝗔𝗟𝗘 𝗦𝗘𝗖𝗢𝗡𝗗𝗢 𝗡𝗜𝗘𝗗𝗘𝗥𝗡𝗚𝗔𝗦𝗦𝗘",
+    "link": "https://niederngasse.it/rubriche/approfondimenti/%f0%9f%8e%84-%f0%9d%97%9c%f0%9d%97%9f-%f0%9d%97%a1%f0%9d%97%94%f0%9d%97%a7%f0%9d%97%94%f0%9d%97%9f%f0%9d%97%98-%f0%9d%97%a6%f0%9d%97%98%f0%9d%97%96%f0%9d%97%a2%f0%9d%97%a1%f0%9d%97%97%f0%9d%97%a2"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2026-11-20T09:08:25Z",
+    "feed": "2026-11-20T09:08:25Z",
+    "sitemap": "2026-11-20T09:16:17Z",
+    "homepage": "2025-12-22T16:42:58Z"
+   },
+   "feed": "https://niederngasse.it/feed"
+  },
+  "not": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T09:18:06Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Uscita 2026",
+    "link": "https://not.neroeditions.com/uscita-2026/"
+   },
+   "n90": 10,
+   "segnali": {
+    "wordpress": "2026-11-20T09:18:06Z",
+    "feed": "2026-11-20T09:18:06Z",
+    "sitemap": "2026-11-20T09:21:17Z",
+    "homepage": "2026-11-09T07:19:28Z"
+   },
+   "feed": "https://not.neroeditions.com/feed/"
+  },
+  "nuova-carne": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-10-20T09:50:21Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Ci preoccupiamo troppo dell’accuratezza storica dei film?",
+    "link": "https://www.lanuovacarne.it/ci-preoccupiamo-troppo-dellaccuratezza-storica-dei-film/"
+   },
+   "n90": 10,
+   "segnali": {
+    "wordpress": "2026-10-20T09:50:21Z",
+    "feed": "2026-10-20T09:50:21Z",
+    "sitemap": "2026-10-20T09:50:23Z",
+    "homepage": "2026-10-20T12:00:00Z"
+   },
+   "feed": "https://www.lanuovacarne.it/feed/"
+  },
+  "nuovi-argomenti": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "url_finale": "http://www.nuoviargomenti.net/",
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2025-09-16T10:43:32Z",
+    "fonte": "sitemap",
+    "certezza": "stima",
+    "link": "http://www.nuoviargomenti.net/articoli/"
+   },
+   "ultimo_certo": {
+    "data": "2024-02-06T13:01:08Z",
+    "fonte": "wordpress",
+    "titolo": "2 (V + I + Te) → 2 VITe",
+    "link": "http://www.nuoviargomenti.net/2-v-i-te-%e2%86%92-2-vite/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2024-02-06T13:01:08Z",
+    "feed": "2024-02-06T13:01:08Z",
+    "sitemap": "2025-09-16T10:43:32Z",
+    "homepage": "2024-02-06T12:00:00Z"
+   },
+   "feed": "http://www.nuoviargomenti.net/feed/"
+  },
+  "offline": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 399,
+   "esito": "redirect-esterno",
+   "redirect_verso": "https://www.powned.it/"
+  },
+  "ombra-parole": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-08-03T01:20:03Z",
+    "fonte": "sitemap",
+    "certezza": "stima",
+    "link": "https://lombradelleparole.wordpress.com/2026/07/07/questa-e-una-prova/"
+   },
+   "ultimo_certo": {
+    "data": "2026-07-07T15:48:10Z",
+    "fonte": "feed",
+    "titolo": "Questa è una prova.",
+    "link": "https://lombradelleparole.wordpress.com/2026/07/07/questa-e-una-prova/"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2026-07-07T15:48:10Z",
+    "sitemap": "2026-08-03T01:20:03Z",
+    "homepage": "2026-07-07T12:00:00Z"
+   },
+   "feed": "https://lombradelleparole.wordpress.com/feed/"
+  },
+  "ospite-ingrato": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-16T07:00:49Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Giovanna Trento,Anita Virga,Con occhi di stranieroAndrea Gibellini",
+    "link": "https://www.ospiteingrato.unisi.it/giovanna-trentoanita-virgacon-occhi-di-stranieroandrea-gibellini/"
+   },
+   "n90": 10,
+   "n90_min": true,
+   "segnali": {
+    "feed": "2026-11-16T07:00:49Z",
+    "homepage": "2026-11-18T13:24:51Z"
+   },
+   "feed": "https://www.ospiteingrato.unisi.it/feed/"
+  },
+  "palin": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 200,
+   "esito": "senza-date"
+  },
+  "pane-scorpioni": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "esito": "ok",
+   "ultimo": {
+    "data": "2024-04-22T20:05:32Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Ripley, la versione Netflix è un percorso autoriferito nella psiche del protagonista",
+    "link": "https://www.panescorpioni.it/referenze/192-ripley-la-versione-netflix-del-libro-della-highsmith-e-un-percorso-autoriferito-nella-psiche-del-protagonista"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2024-04-22T20:05:32Z",
+    "sitemap": "2021-02-17T12:28:49Z"
+   },
+   "feed": "https://www.panescorpioni.it/?format=feed&type=rss"
+  },
+  "pangea": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T03:23:11Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "In lotta contro il niente. Ode a Tolstoj, il Re Lear della letteratura",
+    "link": "https://www.pangea.news/tolstoj-orwell-re-lear/"
+   },
+   "n90": 151,
+   "segnali": {
+    "wordpress": "2026-11-20T03:23:11Z",
+    "feed": "2026-11-20T03:23:11Z",
+    "sitemap": "2021-05-01T05:17:41Z",
+    "homepage": "2025-10-28T08:13:19Z"
+   },
+   "feed": "https://www.pangea.news/feed/"
+  },
+  "paradiso-orchi": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 200,
+   "esito": "senza-date"
+  },
+  "parole-e-cose": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T07:11:36Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Ganymed",
+    "link": "https://www.leparoleelecose.it/ganymed/"
+   },
+   "n90": 79,
+   "segnali": {
+    "wordpress": "2026-11-20T07:11:36Z",
+    "feed": "2026-11-20T07:11:36Z",
+    "sitemap": "2026-11-20T07:11:36Z",
+    "homepage": "2026-11-20T12:00:00Z"
+   },
+   "feed": "https://www.leparoleelecose.it/feed/"
+  },
+  "pastrengo": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "url_finale": "https://www.pastrengolit.com/",
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-04T10:33:09Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Elisa Carini",
+    "link": "https://www.pastrengolit.com/senza-categoria/2026/11/04/elisa-carini/"
+   },
+   "n90": 1,
+   "segnali": {
+    "wordpress": "2026-11-04T10:33:09Z",
+    "feed": "2026-11-04T10:33:09Z",
+    "sitemap": "2026-11-04T10:34:16Z",
+    "homepage": "2024-01-11T18:54:52Z"
+   },
+   "feed": "https://www.pastrengolit.com/feed/"
+  },
+  "pelagos": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-10-26T20:52:56Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "L’orizzonte che ci spetta: quel dialogo poetico con ciò che non vediamo",
+    "link": "https://www.pelagosletteratura.it/2026/10/26/lorizzonte-che-ci-spetta-quel-dialogo-poetico-con-cio-che-non-vediamo/"
+   },
+   "n90": 6,
+   "segnali": {
+    "wordpress": "2026-10-26T20:52:56Z",
+    "feed": "2026-10-26T20:52:56Z",
+    "sitemap": "2026-10-26T20:53:00Z",
+    "homepage": "2026-10-26T20:53:00Z"
+   },
+   "feed": "https://www.pelagosletteratura.it/feed/"
+  },
+  "perigeion": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-16T08:34:35Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Le torri di Kiefer, Clery Celeste",
+    "link": "https://perigeion.wordpress.com/2026/11/16/le-torri-di-kiefer-clery-celeste/"
+   },
+   "n90": 10,
+   "n90_min": true,
+   "segnali": {
+    "feed": "2026-11-16T08:34:35Z",
+    "sitemap": "2026-11-16T18:32:56Z",
+    "homepage": "2026-11-16T12:00:00Z"
+   },
+   "feed": "https://perigeion.wordpress.com/feed/"
+  },
+  "pickwick": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "url_finale": "https://www.ilpickwick.it/",
+   "esito": "senza-date",
+   "segnali": {
+    "sitemap": "2026-01-16T00:00:00Z"
+   }
+  },
+  "piegami": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-03-25T09:54:00Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "1913",
+    "link": "https://www.rivistapiegami.it/1913-morandi/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2026-03-25T09:54:00Z",
+    "feed": "2026-03-25T09:54:00Z",
+    "sitemap": "2026-03-25T09:54:00Z",
+    "homepage": "2026-03-25T12:00:00Z"
+   },
+   "feed": "https://www.rivistapiegami.it/feed/"
+  },
+  "poesia-crocetti": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-11T14:20:24Z",
+    "fonte": "homepage",
+    "certezza": "stima"
+   },
+   "ultimo_certo": {
+    "data": "2024-07-26T12:59:10Z",
+    "fonte": "wordpress",
+    "titolo": "Le più belle poesie da portare in spiaggia",
+    "link": "https://www.crocettieditore.it/le-piu-belle-poesie-da-portare-in-spiaggia/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2024-07-26T12:59:10Z",
+    "feed": "2024-07-26T12:59:10Z",
+    "sitemap": "2025-06-29T20:38:59Z",
+    "homepage": "2026-11-11T14:20:24Z"
+   },
+   "feed": "https://www.crocettieditore.it/feed/"
+  },
+  "poesia-in-rete": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-03-14T18:30:03Z",
+    "fonte": "feed",
+    "titolo": "«Non ti vedo. So bene» – Pedro Salinas",
+    "link": "https://poesiainrete.com/2026/03/14/non-ti-vedo-so-bene-pedro-salinas-2/",
+    "certezza": "alta"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2026-03-14T18:30:03Z",
+    "sitemap": "2026-06-18T12:44:11Z",
+    "homepage": "2026-03-14T18:30:03Z"
+   },
+   "feed": "https://poesiainrete.com/feed/"
+  },
+  "poesia-nostro-tempo": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-18T03:00:03Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Poesia civile e tra-esistenza",
+    "link": "https://www.poesiadelnostrotempo.it/poesia-civile-e-tra-esistenza/"
+   },
+   "n90": 23,
+   "segnali": {
+    "wordpress": "2026-11-18T03:00:03Z",
+    "feed": "2026-11-18T03:00:03Z",
+    "sitemap": "2026-05-15T08:30:15Z",
+    "homepage": "2026-11-18T08:42:49Z"
+   },
+   "feed": "https://www.poesiadelnostrotempo.it/feed/"
+  },
+  "poesia-ultracontemporanea": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T06:00:00Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Maria Francesca Piragine, Ora è finita",
+    "link": "https://poesiaultracontemporanea.wordpress.com/2026/11/20/maria-francesca-piragine-ora-e-finita/"
+   },
+   "n90": 10,
+   "n90_min": true,
+   "segnali": {
+    "feed": "2026-11-20T06:00:00Z",
+    "sitemap": "2026-11-15T20:27:39Z",
+    "homepage": "2026-11-20T12:00:00Z"
+   },
+   "feed": "https://poesiaultracontemporanea.wordpress.com/feed/"
+  },
+  "poetarum-silva": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T09:01:44Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Riparare i viventi – La poesia di Francesco Elios Coviello",
+    "link": "https://poetarumsilva.com/2026/11/20/riparare-i-viventi-la-poesia-di-francesco-elios-coviello/"
+   },
+   "n90": 15,
+   "n90_min": true,
+   "segnali": {
+    "feed": "2026-11-20T09:01:44Z",
+    "sitemap": "2026-11-20T09:04:36Z",
+    "homepage": "2026-11-20T12:00:00Z"
+   },
+   "feed": "https://poetarumsilva.com/feed/"
+  },
+  "poeti-vivi": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2020-06-10T06:00:21Z",
+    "fonte": "feed",
+    "titolo": "La distrazione",
+    "link": "https://ipoetisonovivi.com/2020/06/10/la-distrazione/",
+    "certezza": "alta"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2020-06-10T06:00:21Z",
+    "sitemap": "2022-06-23T07:49:54Z",
+    "homepage": "2020-06-10T12:00:00Z"
+   },
+   "feed": "https://ipoetisonovivi.com/feed/"
+  },
+  "poiein": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-02T15:29:41Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "VI edizione del Premio Letterario Internazionale “Rainer Maria Rilke” Duino Aurisina – Finalisti e segnalati",
+    "link": "https://www.poiein.it/wp/2026/11/02/vi-edizione-del-premio-letterario-internazionale-rainer-maria-rilke-duino-aurisina-finalisti-e-segnalati/"
+   },
+   "n90": 3,
+   "segnali": {
+    "wordpress": "2026-11-02T15:29:41Z",
+    "feed": "2026-11-02T15:29:41Z",
+    "homepage": "2026-11-02T12:00:00Z"
+   },
+   "feed": "https://www.poiein.it/wp/feed/"
+  },
+  "polisemie": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "url_finale": "https://polisemie.warwick.ac.uk/index.php/polisemie",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-04-10T11:43:33Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "«Una forma che c'è ma non si vede». Sulla poesia di Stefano Dal Bianco",
+    "link": "https://polisemie.warwick.ac.uk/index.php/polisemie/article/view/2209"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2026-04-10T11:43:33Z"
+   },
+   "feed": "https://polisemie.warwick.ac.uk/index.php/polisemie/gateway/plugin/WebFeedGatewayPlugin/atom"
+  },
+  "postfazioni": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "[Errno 11001] getaddrinfo failed"
+  },
+  "potlatch": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "url_finale": "https://potlatch.it/",
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-08T12:12:20Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Genny Lim: Not in Our Name / Non in nostro nome.",
+    "link": "https://potlatch.it/poesia/salva/genny-lim-not-in-our-name-non-in-nostro-nome/"
+   },
+   "n90": 4,
+   "segnali": {
+    "wordpress": "2026-11-08T12:12:20Z",
+    "feed": "2026-11-08T12:12:20Z",
+    "sitemap": "2026-11-08T12:13:45Z",
+    "homepage": "2024-10-29T12:00:00Z"
+   },
+   "feed": "https://potlatch.it/feed/"
+  },
+  "primo-amore": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 404,
+   "esito": "irraggiungibile"
+  },
+  "proeliolab": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-10T07:45:05Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Come scegliere un editor per il tuo romanzo? Cosa sapere prima di affidargli il manoscritto",
+    "link": "https://fmontonati.com/2026/11/10/come-scegliere-un-editor-per-il-tuo-romanzo-cosa-sapere-prima-di-affidargli-il-manoscritto/"
+   },
+   "n90": 3,
+   "segnali": {
+    "wordpress": "2026-11-10T07:45:05Z",
+    "feed": "2026-11-10T07:45:05Z",
+    "sitemap": "2026-11-10T07:45:05Z",
+    "homepage": "2026-09-15T10:59:12Z"
+   },
+   "feed": "https://fmontonati.com/feed/"
+  },
+  "provocazione": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-02-15T19:12:30Z",
+    "fonte": "sitemap",
+    "certezza": "stima",
+    "link": "https://pro-vocazione.univer.se/provocazione19"
+   },
+   "segnali": {
+    "sitemap": "2026-02-15T19:12:30Z",
+    "homepage": "2023-09-12T12:00:00Z"
+   }
+  },
+  "pulp-libri": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T05:00:37Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Stefania Limiti / Il groviglio italiano",
+    "link": "https://www.pulplibri.it/stefania-limiti-il-groviglio-italiano/"
+   },
+   "n90": 110,
+   "segnali": {
+    "wordpress": "2026-11-20T05:00:37Z",
+    "feed": "2026-11-20T05:00:37Z",
+    "sitemap": "2026-11-13T09:23:41Z",
+    "homepage": "2026-11-20T12:00:00Z"
+   },
+   "feed": "https://www.pulplibri.it/feed/"
+  },
+  "pulpette": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "blogger",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2024-12-15T11:23:00Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Presentazione ultimo numero di Pulpette",
+    "link": "https://pulpetterivista.blogspot.com/2024/12/presentazione-ultimo-numero-di-pulpette.html"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2024-12-15T11:23:00Z",
+    "sitemap": "2024-12-15T11:23:25Z",
+    "homepage": "2024-08-05T08:22:00Z"
+   },
+   "feed": "https://pulpetterivista.blogspot.com/feeds/posts/default"
+  },
+  "quaerere": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2025-02-13T04:00:00Z",
+    "fonte": "wordpress",
+    "titolo": "Io sono la tua vicina di casa – Costellazione parallela: come le donne ci danno le parole",
+    "link": "https://quaerere.it/io-sono-la-tua-vicina-di-casa-costellazione-parallela-come-le-donne-ci-danno-le-parole/",
+    "certezza": "alta"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2025-02-13T04:00:00Z",
+    "feed": "2025-02-13T04:00:00Z",
+    "sitemap": "2026-01-22T17:58:50Z"
+   },
+   "feed": "https://quaerere.it/feed/"
+  },
+  "quarta-corda": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "[Errno 11001] getaddrinfo failed"
+  },
+  "racconticon": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T13:14:23Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "QUESTIONI DI RESISTENZA",
+    "link": "https://www.racconticon.it/i-vostri-racconti/questioni-di-resistenza/"
+   },
+   "n90": 93,
+   "segnali": {
+    "wordpress": "2026-11-20T13:14:23Z",
+    "feed": "2026-11-20T13:14:23Z",
+    "sitemap": "2026-11-11T21:24:18Z",
+    "homepage": "2026-11-20T12:00:00Z"
+   },
+   "feed": "https://www.racconticon.it/feed/"
+  },
+  "radura-poetica": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-18T12:00:00Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Tre poesie da D’amore e crostate di Giulia Provera",
+    "link": "https://radurapoetica.com/2026/11/18/tre-poesie-da-damore-e-crostate-di-giulia-provera/"
+   },
+   "n90": 14,
+   "segnali": {
+    "wordpress": "2026-11-18T12:00:00Z",
+    "feed": "2026-11-18T12:00:00Z",
+    "sitemap": "2026-11-17T11:51:01Z",
+    "homepage": "2026-11-18T12:00:00Z"
+   },
+   "feed": "https://radurapoetica.com/feed/"
+  },
+  "ratpark": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T07:00:00Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "La Voce dei Torrenti",
+    "link": "https://www.ratparkmagazine.com/la-voce-dei-torrenti-intervista-prof-ambiente/"
+   },
+   "n90": 14,
+   "segnali": {
+    "wordpress": "2026-11-20T07:00:00Z",
+    "feed": "2026-11-20T07:00:00Z",
+    "sitemap": "2026-11-20T07:00:00Z",
+    "homepage": "2026-11-20T07:00:00Z"
+   },
+   "feed": "https://www.ratparkmagazine.com/feed/"
+  },
+  "retabloid": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "esito": "ok",
+   "ultimo": {
+    "data": "2023-06-30T12:00:00Z",
+    "fonte": "homepage",
+    "certezza": "stima"
+   },
+   "segnali": {
+    "homepage": "2023-06-30T12:00:00Z"
+   }
+  },
+  "risme": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 200,
+   "piattaforma": "wix",
+   "esito": "senza-date"
+  },
+  "rossocorpolingua": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "url_finale": "https://rossocorpolingua.it/",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2023-06-13T12:00:00Z",
+    "fonte": "homepage",
+    "certezza": "stima"
+   },
+   "ultimo_certo": {
+    "data": "2022-03-02T15:39:22Z",
+    "fonte": "feed",
+    "titolo": "Home",
+    "link": "https://rossocorpolingua.it/node/274"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2022-03-02T15:39:22Z",
+    "homepage": "2023-06-13T12:00:00Z"
+   },
+   "feed": "https://rossocorpolingua.it/rss.xml"
+  },
+  "salmace": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2023-02-21T23:00:00Z",
+    "fonte": "feed",
+    "titolo": "La scomodità",
+    "link": "https://salmacerivista.wordpress.com/2023/02/22/la-scomodita/",
+    "certezza": "alta"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2023-02-21T23:00:00Z",
+    "sitemap": "2024-05-01T19:45:55Z",
+    "homepage": "2022-11-09T12:00:00Z"
+   },
+   "feed": "https://salmacerivista.wordpress.com/feed/"
+  },
+  "salmuria": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2024-01-09T11:59:45Z",
+    "fonte": "sitemap",
+    "certezza": "stima",
+    "link": "https://salmuria.it/call-racconti-rivista-letteraria-salmuria/"
+   },
+   "ultimo_certo": {
+    "data": "2022-12-14T17:03:03Z",
+    "fonte": "wordpress",
+    "titolo": "La donna che visse (più di) due volte",
+    "link": "https://salmuria.it/maria-jatosti-la-donna-che-visse-piu-di-due-volte/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2022-12-14T17:03:03Z",
+    "feed": "2022-12-14T17:03:03Z",
+    "sitemap": "2024-01-09T11:59:45Z"
+   },
+   "feed": "https://salmuria.it/feed/"
+  },
+  "satisfiction": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T07:38:31Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Non mollare",
+    "link": "https://www.satisfiction.eu/non-mollare/"
+   },
+   "n90": 141,
+   "segnali": {
+    "wordpress": "2026-11-20T07:38:31Z",
+    "feed": "2026-11-20T07:38:31Z",
+    "sitemap": "2026-11-20T07:38:47Z",
+    "homepage": "2025-06-30T12:00:00Z"
+   },
+   "feed": "https://www.satisfiction.eu/feed/"
+  },
+  "scomoda": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-07-05T11:19:25Z",
+    "fonte": "sitemap",
+    "certezza": "stima",
+    "link": "https://scomodarivista.com/labirinti/"
+   },
+   "ultimo_certo": {
+    "data": "2026-06-10T15:15:14Z",
+    "fonte": "feed",
+    "titolo": "LE COSE CHE PIACCIONO Alberto Bergamini",
+    "link": "https://scomodarivista.com/2026/06/10/le-cose-che-piacciono-alberto-bergamini/"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2026-06-10T15:15:14Z",
+    "sitemap": "2026-07-05T11:19:25Z",
+    "homepage": "2026-06-10T15:15:14Z"
+   },
+   "feed": "https://scomodarivista.com/feed/"
+  },
+  "senzaudio": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-10-12T13:50:37Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Il silenzio di Atalanta – KIRSTEN SUNDBERG LUNSTRUM",
+    "link": "https://senzaudio.it/il-silenzio-di-atalanta-kirsten-sundberg-lunstrum/"
+   },
+   "n90": 2,
+   "segnali": {
+    "wordpress": "2026-10-12T13:50:37Z",
+    "feed": "2026-10-12T13:50:37Z",
+    "sitemap": "2026-10-16T12:16:29Z",
+    "homepage": "2026-10-12T13:50:37Z"
+   },
+   "feed": "https://senzaudio.it/feed/"
+  },
+  "smezziamo": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-05-30T21:18:20Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "La scadenza",
+    "link": "https://www.smezziamo.it/la-scadenza/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2026-05-30T21:18:20Z",
+    "feed": "2026-05-30T21:18:20Z",
+    "sitemap": "2026-05-30T21:33:40Z",
+    "homepage": "2026-05-30T21:18:20Z"
+   },
+   "feed": "https://www.smezziamo.it/feed/"
+  },
+  "snaporaz": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T13:39:40Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Sentimenti materni di un’infanticida: “Bord de mer”",
+    "link": "https://www.snaporaz.online/sentimenti-materni-di-uninfanticida-bord-de-mer/"
+   },
+   "n90": 76,
+   "segnali": {
+    "wordpress": "2026-11-20T13:39:40Z",
+    "feed": "2026-11-20T13:39:40Z",
+    "sitemap": "2026-11-20T13:39:41Z",
+    "homepage": "2022-07-04T12:00:00Z"
+   },
+   "feed": "https://www.snaporaz.online/feed/"
+  },
+  "sovrapposizioni": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "squarespace",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-12T00:00:00Z",
+    "fonte": "sitemap",
+    "certezza": "stima",
+    "link": "https://www.sovrapposizioni.com/pastiche"
+   },
+   "segnali": {
+    "sitemap": "2026-11-12T00:00:00Z",
+    "homepage": "2026-11-02T12:00:00Z"
+   }
+  },
+  "spaghetti-writers": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-02T09:25:56Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Qualcuno PER FAVORE vuole pensare ai bambini?!?",
+    "link": "https://spaghettiwriters.it/2026/11/02/qualcuno-per-favore-vuole-pensare-ai-bambini/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2026-11-02T09:25:56Z",
+    "sitemap": "2026-11-02T09:25:58Z",
+    "homepage": "2024-04-22T18:46:45Z"
+   }
+  },
+  "spazinclusi": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-11T07:17:36Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Ti vedrei sorridere",
+    "link": "http://www.spazinclusi.org/racconti/contemporaneo/ti-vedrei-sorridere/"
+   },
+   "n90": 5,
+   "segnali": {
+    "feed": "2026-11-11T07:17:36Z",
+    "sitemap": "2026-11-12T16:33:04Z",
+    "homepage": "2026-11-12T16:33:04Z"
+   },
+   "feed": "http://www.spazinclusi.org/feed/"
+  },
+  "spazio-letterario": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-09T08:00:00Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Diario di una residenza artistica",
+    "link": "https://www.lospazioletterario.it/diario-di-una-residenza-artistica/"
+   },
+   "n90": 8,
+   "segnali": {
+    "wordpress": "2026-11-09T08:00:00Z",
+    "feed": "2026-11-09T08:00:00Z",
+    "sitemap": "2026-11-09T08:28:55Z",
+    "homepage": "2026-11-09T12:00:00Z"
+   },
+   "feed": "https://www.lospazioletterario.it/feed/"
+  },
+  "specularia": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-10-27T09:40:00Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Versioni migliori",
+    "link": "https://speculariarivista.com/2026/10/27/versioni-migliori/"
+   },
+   "n90": 3,
+   "segnali": {
+    "feed": "2026-10-27T09:40:00Z",
+    "sitemap": "2026-10-25T10:49:49Z",
+    "homepage": "2026-10-27T12:00:00Z"
+   },
+   "feed": "https://speculariarivista.com/feed/"
+  },
+  "split": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "senza-date",
+   "segnali": {
+    "sitemap": "2026-09-09T07:35:28Z",
+    "homepage": "2019-07-12T10:07:27Z"
+   }
+  },
+  "spore": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-03-31T08:00:00Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "15.01.2025",
+    "link": "https://sporerivista.wordpress.com/2026/03/31/15-01-2025/"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2026-03-31T08:00:00Z",
+    "sitemap": "2026-03-31T10:04:55Z",
+    "homepage": "2026-03-31T12:00:00Z"
+   },
+   "feed": "https://sporerivista.wordpress.com/feed/"
+  },
+  "squadernauti": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2024-12-16T08:23:18Z",
+    "fonte": "feed",
+    "titolo": "Lettori, amici",
+    "link": "https://squadernauti.wordpress.com/2024/12/16/lettori-amici/",
+    "certezza": "alta"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2024-12-16T08:23:18Z",
+    "sitemap": "2025-01-29T06:55:16Z",
+    "homepage": "2024-12-16T12:00:00Z"
+   },
+   "feed": "https://squadernauti.wordpress.com/feed/"
+  },
+  "stanca": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-16T07:33:35Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Stanca di non sapermi curare",
+    "link": "https://rivistastanca.com/stanca-di-non-sapermi-curare/"
+   },
+   "n90": 21,
+   "segnali": {
+    "wordpress": "2026-11-16T07:33:35Z",
+    "feed": "2026-11-16T07:33:35Z"
+   },
+   "feed": "https://rivistastanca.com/feed/"
+  },
+  "stanza-251": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "squarespace",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-19T00:00:00Z",
+    "fonte": "sitemap",
+    "certezza": "stima",
+    "link": "https://www.stanza251.com/licht"
+   },
+   "segnali": {
+    "sitemap": "2026-11-19T00:00:00Z",
+    "homepage": "2025-12-28T12:00:00Z"
+   }
+  },
+  "sugarpulp": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T11:25:38Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Festival del Cinema Libanese a Milano: il racconto della prima edizione",
+    "link": "https://sugarpulp.it/festival-cinema-libanese-milano-2026/"
+   },
+   "n90": 536,
+   "segnali": {
+    "wordpress": "2026-11-20T11:25:38Z",
+    "feed": "2026-11-20T11:25:38Z",
+    "sitemap": "2026-07-14T10:38:29Z",
+    "homepage": "2026-11-20T11:25:38Z"
+   },
+   "feed": "https://sugarpulp.it/feed/"
+  },
+  "suite-italiana": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-03T09:47:17Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Metamorfosi Cromatiche esposizione di Lina Morici e Mario La Carrubba",
+    "link": "https://suiteitaliana.wordpress.com/2026/11/03/metamorfosi-cromatiche-esposizione-di-lina-morici-e-mario-la-carrubba/"
+   },
+   "n90": 10,
+   "n90_min": true,
+   "segnali": {
+    "feed": "2026-11-03T09:47:17Z",
+    "sitemap": "2026-11-05T06:06:00Z"
+   },
+   "feed": "https://suiteitaliana.wordpress.com/feed/"
+  },
+  "super-tramps": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 200,
+   "esito": "senza-date"
+  },
+  "sussurri": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-10-26T07:00:13Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "La luna e il suo lato oscuro: i 12 archetipi dei personaggi",
+    "link": "https://www.lumien.it/archetipi-dei-personaggi/"
+   },
+   "n90": 6,
+   "segnali": {
+    "wordpress": "2026-10-26T07:00:13Z",
+    "feed": "2026-10-26T07:00:13Z",
+    "sitemap": "2026-10-26T07:00:13Z",
+    "homepage": "2026-09-24T12:00:00Z"
+   },
+   "feed": "https://www.lumien.it/feed/"
+  },
+  "tascabile": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-20T07:35:54Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Vivono tra noi di Daniel Lavelle",
+    "link": "https://www.iltascabile.com/recensioni/vivono-tra-noi-di-daniel-lavelle/"
+   },
+   "n90": 65,
+   "segnali": {
+    "wordpress": "2026-11-20T07:35:54Z",
+    "feed": "2026-11-20T07:35:54Z",
+    "sitemap": "2026-11-20T07:35:54Z"
+   },
+   "feed": "https://www.iltascabile.com/feed/"
+  },
+  "terranullius": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-12T21:05:12Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "In vetro fredda prima #3",
+    "link": "https://www.terranullius.it/index.php/humana/in-vetro-fredda-prima-3"
+   },
+   "n90": 7,
+   "segnali": {
+    "feed": "2026-11-12T21:05:12Z",
+    "homepage": "2026-11-02T12:00:00Z"
+   },
+   "feed": "https://www.terranullius.it/index.php?format=feed&type=rss"
+  },
+  "threefaces": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "esito": "non-monitorata"
+  },
+  "tigre-di-carta": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-19T09:00:00Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "La forma della città",
+    "link": "https://www.latigredicarta.it/2026/11/19/street-art-riqualificazione-urbana/"
+   },
+   "n90": 24,
+   "segnali": {
+    "wordpress": "2026-11-19T09:00:00Z",
+    "feed": "2026-11-19T09:00:00Z",
+    "sitemap": "2026-11-19T09:00:00Z",
+    "homepage": "2026-11-19T12:00:00Z"
+   },
+   "feed": "https://www.latigredicarta.it/feed/"
+  },
+  "topsy-kretts": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-11T20:54:54Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "L’abbazia",
+    "link": "https://topsykretts.it/labbazia/"
+   },
+   "n90": 15,
+   "segnali": {
+    "wordpress": "2026-11-11T20:54:54Z",
+    "feed": "2026-11-11T20:54:54Z",
+    "sitemap": "2026-11-11T20:56:24Z",
+    "homepage": "2026-11-11T21:10:16Z"
+   },
+   "feed": "https://topsykretts.it/feed/"
+  },
+  "tre-racconti": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "RemoteDisconnected: Remote end closed connection without response"
+  },
+  "tremila-battute": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-15T09:53:34Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Racconto in musica 239: La promessa di Alessandro Busi (Nu Genea – Marechià) Call ALTROVE",
+    "link": "https://tremilabattute.art.blog/2026/11/15/racconto-in-musica-239-la-promessa-di-alessandro-busi-nu-genea-marechia-call-altrove/"
+   },
+   "n90": 10,
+   "n90_min": true,
+   "segnali": {
+    "feed": "2026-11-15T09:53:34Z",
+    "sitemap": "2026-11-18T19:09:51Z",
+    "homepage": "2026-11-15T12:00:00Z"
+   },
+   "feed": "https://tremilabattute.art.blog/feed/"
+  },
+  "tropico-cancro": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)"
+  },
+  "ttivillus": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wix",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-02-03T16:00:24Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Sotto il peso del mirtillo",
+    "link": "https://ttivilluss.wixsite.com/ttivillus/post/sotto-il-peso-del-mirtillo"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2026-02-03T16:00:24Z"
+   },
+   "feed": "https://ttivilluss.wixsite.com/ttivillus/blog-feed.xml"
+  },
+  "utsanga": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-06-06T14:01:37Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "utsanga.it – liminal analysis",
+    "link": "https://www.utsanga.it/utsanga-it-liminal-analysis/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2025-07-11T18:13:42Z",
+    "feed": "2026-06-06T14:01:37Z",
+    "sitemap": "2026-06-06T14:01:37Z"
+   },
+   "feed": "https://www.utsanga.it/feed/"
+  },
+  "verde": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-09-19T15:42:49Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "PAZZESCA: MILLENOVECENTOSETTANTA (SICIGNANO)",
+    "link": "https://verderivista.wordpress.com/2026/09/19/pazzesca-1970/"
+   },
+   "n90": 1,
+   "segnali": {
+    "feed": "2026-09-19T15:42:49Z",
+    "sitemap": "2026-09-19T15:42:49Z",
+    "homepage": "2026-09-19T12:00:00Z"
+   },
+   "feed": "https://verderivista.wordpress.com/feed/"
+  },
+  "versante-ripido": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2021-08-30T17:12:53Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Ciao mondo!",
+    "link": "https://www.versanteripido.it/ciao-mondo/"
+   },
+   "n90": 0,
+   "segnali": {
+    "wordpress": "2021-08-30T17:12:53Z",
+    "feed": "2021-08-30T17:12:53Z",
+    "sitemap": "2021-08-30T17:12:53Z"
+   },
+   "feed": "https://www.versanteripido.it/feed/"
+  },
+  "voce-del-verbo": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2021-07-16T06:45:24Z",
+    "fonte": "feed",
+    "titolo": "Il vicino",
+    "link": "https://vocedelverbohome.wordpress.com/2021/07/16/il-vicino/",
+    "certezza": "alta"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2021-07-16T06:45:24Z",
+    "sitemap": "2021-10-13T17:14:32Z",
+    "homepage": "2021-07-16T12:00:00Z"
+   },
+   "feed": "https://vocedelverbohome.wordpress.com/feed/"
+  },
+  "waste": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2023-07-20T09:17:50Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "La sposina",
+    "link": "https://www.rivistawaste.com/racconti/la_sposina/?utm_source=rss&utm_medium=rss&utm_campaign=la_sposina"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2023-07-20T09:17:50Z",
+    "sitemap": "2023-07-20T09:17:52Z",
+    "homepage": "2023-07-20T12:00:00Z"
+   },
+   "feed": "https://www.rivistawaste.com/feed/"
+  },
+  "weltlit": {
+   "controllato": "2026-11-20T14:27:19Z",
+   "http": 0,
+   "esito": "irraggiungibile",
+   "errore": "RemoteDisconnected: Remote end closed connection without response"
+  },
+  "wertheimer": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "senza-date",
+   "segnali": {
+    "sitemap": "2026-11-20T00:00:00Z"
+   },
+   "sospetto": "la sitemap contiene pagine commerciali estranee: dominio forse compromesso"
+  },
+  "white": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wix",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-18T14:00:16Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "Vita e opere di un Premio Campiello",
+    "link": "https://www.whiterivista.com/single-post/vita-e-opere-di-un-premio-campiello-giulio-papadia-racconto"
+   },
+   "n90": 13,
+   "segnali": {
+    "feed": "2026-11-18T14:00:16Z",
+    "sitemap": "2026-11-18T00:00:00Z"
+   },
+   "feed": "https://www.whiterivista.com/blog-feed.xml"
+  },
+  "yanez": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-09-28T09:57:11Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "9 righe",
+    "link": "https://www.yanezmagazine.com/9-righe94/"
+   },
+   "n90": 4,
+   "segnali": {
+    "wordpress": "2026-09-28T09:57:11Z",
+    "feed": "2026-09-28T09:57:11Z",
+    "homepage": "2019-12-18T13:20:37Z"
+   },
+   "feed": "https://www.yanezmagazine.com/feed/"
+  },
+  "yume": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "blogger",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2025-09-01T11:25:00Z",
+    "fonte": "feed",
+    "certezza": "alta",
+    "titolo": "YUME °1 É ONLINE",
+    "link": "https://yumerivista.blogspot.com/2025/09/yume-1-e-online.html"
+   },
+   "n90": 0,
+   "segnali": {
+    "feed": "2025-09-01T11:25:00Z",
+    "sitemap": "2025-09-01T11:25:00Z",
+    "homepage": "2025-09-01T11:25:00Z"
+   },
+   "feed": "https://yumerivista.blogspot.com/feeds/posts/default"
+  },
+  "zest": {
+   "controllato": "2026-11-20T14:23:45Z",
+   "http": 200,
+   "piattaforma": "wordpress",
+   "esito": "ok",
+   "ultimo": {
+    "data": "2026-11-19T18:49:20Z",
+    "fonte": "wordpress",
+    "certezza": "alta",
+    "titolo": "Togetherness: simbiosi e la storia nascosta delle più straordinarie collaborazioni della vita",
+    "link": "https://www.zestletteraturasostenibile.com/togetherness-simbiosi-e-la-storia-nascosta-delle-piu-straordinarie-collaborazioni-della-vita/"
+   },
+   "n90": 8,
+   "segnali": {
+    "wordpress": "2026-11-19T18:49:20Z",
+    "feed": "2026-11-19T18:49:20Z",
+    "sitemap": "2026-11-19T19:31:30Z",
+    "homepage": "2026-11-19T19:31:30Z"
+   },
+   "feed": "https://www.zestletteraturasostenibile.com/feed/"
+  }
+ }
+}
