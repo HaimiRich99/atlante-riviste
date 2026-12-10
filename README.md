@@ -12,7 +12,8 @@ assets/app.js            viste Riviste, Ultime uscite, Esplora; scheda di dettag
 data/riviste.json        catalogo curato a mano: una rivista per riga
 data/stato.json          generato da scripts/aggiorna.py: non modificare a mano
 scripts/aggiorna.py      controlla date e ultimi articoli (solo libreria standard di Python)
-.github/workflows/       aggiornamento automatico ogni giorno
+.github/workflows/       aggiornamento automatico ogni giorno alle 10
+assets/loghi/            loghi delle riviste (generati dallo script)
 ```
 
 ## Come funziona online
@@ -21,8 +22,9 @@ Il sito è **statico**: GitHub Pages pubblica i file così come sono. Non serve 
 Python serve solo allo script di aggiornamento, che gira su **GitHub Actions**:
 
 ```
-ogni giorno, 4:17 UTC
+ogni giorno, alle 10 italiane
   GitHub Actions ──► scripts/aggiorna.py ──► data/stato.json (date e ultimi articoli)
+                                            assets/loghi/      (loghi, scaricati una volta sola)
                                                 │
                                     commit automatico nel repository
                                                 │
@@ -41,7 +43,8 @@ ogni giorno, 4:17 UTC
 
 ## Aggiornamento
 
-**Automatico.** Il workflow gira ogni giorno da solo. Se non cambia nulla, non fa commit.
+**Automatico.** Il workflow gira ogni giorno alle **10:00 italiane**, sia con l'ora solare sia con quella legale. GitHub può avviarlo con qualche minuto di ritardo. Se non cambia nulla, non fa commit.
+Per farlo girare **ogni due giorni**, in `.github/workflows/aggiorna.yml` sostituisci `"* * *"` con `"*/2 * *"` nelle due righe `cron`.
 
 **A mano, dal browser.** Scheda *Actions* → "Aggiorna le riviste" → *Run workflow*. È il modo consigliato per forzare un aggiornamento.
 
@@ -56,6 +59,7 @@ Va fatto da una rete che non filtri i siti: su una rete aziendale molte riviste 
 **Cose da sapere**
 - GitHub sospende i workflow programmati dei repository **pubblici** dopo 60 giorni senza attività. Finché le riviste pubblicano, il workflow stesso fa un commit quasi ogni giorno e questo non succede. Se dovesse succedere, GitHub manda un'email e basta riattivarlo dalla scheda *Actions*.
 - Se un giro fallisce, GitHub manda un'email al proprietario del repository e il sito resta com'era: niente si rompe.
+- I **loghi** si scaricano una volta sola: icona del sito WordPress, apple-touch-icon o favicon, solo PNG, JPG, GIF, WebP o ICO (gli SVG sono scartati perché possono contenere codice). Per aggiornarne uno, cancella il file in `assets/loghi/`: verrà riscaricato al giro successivo. Se un logo non si trova, lo script riprova dopo 14 giorni e intanto la pagina mostra un monogramma.
 - Il catalogo (`data/riviste.json`) non si aggiorna da solo: nuove riviste, chiusure e correzioni si fanno a mano (vedi sotto).
 
 ## Vedere il sito in locale

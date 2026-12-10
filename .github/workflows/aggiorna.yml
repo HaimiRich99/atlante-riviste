@@ -2,7 +2,11 @@ name: Aggiorna le riviste
 
 on:
   schedule:
-    - cron: "17 4 * * *"   # ogni giorno alle 4:17 UTC (5:17 in Italia d'inverno)
+    # GitHub ragiona in UTC: le 10:00 italiane sono le 9:00 UTC d'inverno e le 8:00 UTC d'estate.
+    # Si programmano entrambe e il primo passo lascia proseguire solo quella giusta.
+    # Ogni due giorni invece che ogni giorno: sostituire "* * *" con "*/2 * *" in entrambe le righe.
+    - cron: "0 8 * * *"
+    - cron: "0 9 * * *"
   workflow_dispatch: {}     # avvio manuale dalla scheda Actions
 
 permissions:
@@ -17,23 +21,38 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - name: Solo alle 10 italiane (ora legale o solare)
+        id: orario
+        if: github.event_name == 'schedule'
+        run: |
+          off=$(TZ=Europe/Rome date +%z)          # +0100 d'inverno, +0200 d'estate
+          utc=$((10 - 10#${off:1:2}))             # ora UTC che corrisponde alle 10 italiane
+          if [ "${{ github.event.schedule }}" != "0 $utc * * *" ] && [ "${{ github.event.schedule }}" != "0 $utc */2 * *" ]; then
+            echo "Questo orario non corrisponde alle 10 in Italia: salto."
+            echo "salta=1" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.orario.outputs.salta != '1'
 
       - uses: actions/setup-python@v5
+        if: steps.orario.outputs.salta != '1'
         with:
           python-version: "3.12"
 
       - name: Controlla le riviste
+        if: steps.orario.outputs.salta != '1'
         run: python scripts/aggiorna.py --workers 8
 
       - name: Salva le novità
+        if: steps.orario.outputs.salta != '1'
         run: |
-          if git diff --quiet -- data/stato.json; then
+          git add data/stato.json assets/loghi
+          if git diff --cached --quiet; then
             echo "Nessun cambiamento."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/stato.json
-          git commit -m "Date aggiornate $(date -u +%Y-%m-%d)"
+          git commit -m "Date aggiornate $(TZ=Europe/Rome date +%Y-%m-%d)"
           git push

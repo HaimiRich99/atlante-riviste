@@ -24,6 +24,7 @@ import html
 import json
 import re
 import ssl
+import struct
 import sys
 import time
 import urllib.error
@@ -42,6 +43,8 @@ TIMEOUT = 20
 MAX_BYTES = 4_000_000
 NOW = dt.datetime.now(dt.timezone.utc)
 FINESTRA = dt.timedelta(days=90)
+NON_AUTORI = {"admin", "administrator", "amministratore", "editor", "redazione", "staff", "webmaster",
+              "author", "autore", "autrice", "guest", "ospite", "user"}
 N_RECENTI = 8            # articoli salvati per rivista, per la vista "Ultime uscite"
 MESI = {m: i + 1 for i, m in enumerate(
     "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split())}
@@ -455,8 +458,160 @@ def from_homepage(page, host, sezione=None):
     return {"fonte": "homepage", "data": d, "titolo": None, "link": link, "come": how}
 
 
+# ---------------------------------------------------------------- loghi
+# Il logo di ogni rivista si scarica UNA volta e si salva in assets/loghi/<id>.<ext>;
+# ai giri successivi si riusa il file. Se non si trova, si riprova dopo RIPROVA_LOGO.
+LOGHI = ROOT / "assets" / "loghi"
+LOGO_MAX = 250_000
+RIPROVA_LOGO = dt.timedelta(days=14)
+
+
+def fetch_bin(url):
+    """GET di un'immagine -> bytes o None. Stesse protezioni di fetch (redirect, domini bloccati)."""
+    if bloccato(url):
+        return None
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "image/avif,image/webp,image/png,image/*;q=0.8"})
+    for ctx in (None, "lax"):
+        try:
+            with _OPENERS[ctx].open(req, timeout=TIMEOUT) as r:
+                if r.status != 200:
+                    return None
+                data = r.read(LOGO_MAX + 1)
+                return data if len(data) <= LOGO_MAX else None
+        except ssl.SSLError:
+            continue
+        except urllib.error.URLError as e:
+            if isinstance(e.reason, ssl.SSLError) and ctx is None:
+                continue
+            return None
+        except Exception:
+            return None
+    return None
+
+
+def formato_immagine(b):
+    """Riconosce il formato dai primi byte. Gli SVG (e tutto il resto) sono rifiutati:
+    possono contenere script e verrebbero serviti dal nostro dominio."""
+    if b[:8] == b"\x89PNG\r\n\x1a\n":
+        return "png"
+    if b[:3] == b"\xff\xd8\xff":
+        return "jpg"
+    if b[:6] in (b"GIF87a", b"GIF89a"):
+        return "gif"
+    if b[:4] == b"RIFF" and b[8:12] == b"WEBP":
+        return "webp"
+    if b[:4] == b"\x00\x00\x01\x00":
+        return "ico"
+    return None
+
+
+def lato_immagine(b, fmt):
+    """Lato minore in pixel, se ricavabile dall'intestazione (serve a scartare le icone minuscole)."""
+    try:
+        if fmt == "png":
+            return min(struct.unpack(">II", b[16:24]))
+        if fmt == "gif":
+            return min(struct.unpack("<HH", b[6:10]))
+        if fmt == "ico":
+            n = struct.unpack("<H", b[4:6])[0]
+            return max((b[6 + 16 * i] or 256) for i in range(min(n, 20)))
+        if fmt == "jpg":
+            i = 2
+            while i < len(b) - 9:
+                if b[i] != 0xFF:
+                    i += 1
+                    continue
+                m = b[i + 1]
+                if m in (0xC0, 0xC1, 0xC2):
+                    h, w = struct.unpack(">HH", b[i + 5:i + 9])
+                    return min(h, w)
+                i += 2 + struct.unpack(">H", b[i + 2:i + 4])[0]
+        if fmt == "webp":
+            if b[12:16] == b"VP8X":
+                w = int.from_bytes(b[24:27], "little") + 1
+                h = int.from_bytes(b[27:30], "little") + 1
+                return min(w, h)
+            if b[12:16] == b"VP8 ":
+                w, h = struct.unpack("<HH", b[26:30])
+                return min(w & 0x3FFF, h & 0x3FFF)
+    except Exception:
+        return None
+    return None
+
+
+def _attr(tag, nome):
+    m = re.search(r"\b" + nome + r"""\s*=\s*["']([^"']*)["']""", tag, re.I)
+    return html.unescape(m.group(1)).strip() if m else ""
+
+
+def candidati_logo(page, final, origin, wp_root):
+    """Possibili loghi in ordine di preferenza: icona del sito WordPress (di solito 512px),
+    apple-touch-icon (180px), <link rel=icon> dal più grande, infine i percorsi standard."""
+    cand = []
+    if wp_root:
+        st, _, txt, _ = fetch(wp_root.rstrip("/") + "/", "application/json")
+        if st == 200:
+            try:
+                icona = json.loads(txt).get("site_icon_url")
+                if icona:
+                    cand.append((0, 512, icona))
+            except Exception:
+                pass
+    for m in re.finditer(r"<link\b[^>]*>", page[:200_000], re.I):
+        tag = m.group(0)
+        rel, href = _attr(tag, "rel").lower(), _attr(tag, "href")
+        if not href or href.startswith("data:") or href.lower().split("?")[0].endswith(".svg"):
+            continue
+        lati = [int(x) for x in re.findall(r"(\d+)x\d+", _attr(tag, "sizes"))]
+        lato = max(lati) if lati else 0
+        if "apple-touch-icon" in rel:
+            cand.append((1, lato or 180, urllib.parse.urljoin(final, href)))
+        elif "icon" in rel.split():
+            cand.append((2, lato or 32, urllib.parse.urljoin(final, href)))
+    cand.append((3, 180, origin + "/apple-touch-icon.png"))
+    cand.append((4, 32, origin + "/favicon.ico"))
+    cand.sort(key=lambda c: (c[0], -c[1]))
+    return list(dict.fromkeys(u for _, _, u in cand))
+
+
+def logo(r, page, final, origin, wp_root, prev):
+    """Restituisce (campo 'logo' per stato.json o None, data dell'ultimo tentativo o None)."""
+    esistente = next(iter(sorted(LOGHI.glob(f"{r['id']}.*"))), None)
+    if esistente:  # già scaricato: si riusa
+        info = {"file": esistente.relative_to(ROOT).as_posix()}
+        lato = (prev.get("logo") or {}).get("lato")
+        if lato:
+            info["lato"] = lato
+        return info, None
+    t = parse_date(prev.get("logo_tentato"))
+    if t and NOW - t < RIPROVA_LOGO:
+        return None, prev["logo_tentato"]
+    migliore = None
+    for u in candidati_logo(page, final, origin, wp_root)[:6]:
+        b = fetch_bin(u)
+        fmt = formato_immagine(b) if b else None
+        if not fmt:
+            continue
+        lato = lato_immagine(b, fmt)
+        if not migliore or (lato or 0) > (migliore[2] or 0):
+            migliore = (b, fmt, lato)
+        if lato and lato >= 96:  # abbastanza nitido: basta così
+            break
+    if not migliore:
+        return None, iso(NOW)
+    b, fmt, lato = migliore
+    LOGHI.mkdir(parents=True, exist_ok=True)
+    f = LOGHI / f"{r['id']}.{fmt}"
+    f.write_bytes(b)
+    info = {"file": f.relative_to(ROOT).as_posix()}
+    if lato:
+        info["lato"] = lato
+    return info, None
+
+
 # ---------------------------------------------------------------- per rivista
-def analizza(r):
+def analizza(r, prev=None):
+    prev = prev or {}
     url = r.get("url")
     out = {"controllato": iso(NOW)}
     if not url or r.get("monitor") is False:
@@ -493,8 +648,10 @@ def analizza(r):
     piattaforma = None
     api = re.search(r'<link[^>]+rel="https://api\.w\.org/"[^>]+href="([^"]+)"', page) \
         or re.search(r'href="([^"]+)"[^>]+rel="https://api\.w\.org/"', page)
+    wp_root = None
     if api or "wp-content" in page or "wp-includes" in page:
         piattaforma = "wordpress"
+        wp_root = html.unescape(api.group(1)) if api else origin + "/wp-json"
         roots = [html.unescape(api.group(1))] if api else []
         roots += [origin + "/wp-json", base + "/wp-json", origin + "/?rest_route="]
         for root in dict.fromkeys(roots):
@@ -513,6 +670,15 @@ def analizza(r):
         piattaforma = piattaforma or "wix"
     if "squarespace" in page[:30000]:
         piattaforma = piattaforma or "squarespace"
+
+    try:
+        info_logo, tentato = logo(r, page, final, origin, wp_root, prev)
+    except Exception:
+        info_logo, tentato = None, iso(NOW)
+    if info_logo:
+        out["logo"] = info_logo
+    elif tentato:
+        out["logo_tentato"] = tentato
 
     feeds = [urllib.parse.urljoin(final, html.unescape(m)) for m in re.findall(
         r'<link[^>]+type="application/(?:rss|atom)\+xml"[^>]+href="([^"]+)"', page)]
@@ -563,19 +729,27 @@ def analizza(r):
                                "titolo": best_f.get("titolo"), "link": best_f.get("link")}
     # ultimi articoli (dai soli segnali affidabili), senza doppioni
     visti, recenti = {}, []
+    nome_sito = re.sub(r"[^a-z0-9]", "", (r.get("nome") or "").lower())
     for d, t, l, a in sorted((x for s_ in forti for x in s_.get("recenti", [])), key=lambda x: x[0], reverse=True):
         if not (t and l) or bloccato(l):
             continue
-        if l in visti:  # stesso articolo da due fonti: tieni l'autore se una delle due lo dà
-            if a and "autore" not in visti[l]:
-                visti[l]["autore"] = a
+        if a:  # "admin", "redazione" o il nome della rivista non sono autori
+            k = re.sub(r"[^a-z0-9]", "", a.lower())
+            if not k or k in NON_AUTORI or k == nome_sito or k == re.sub(r"[^a-z0-9]", "", host.split(".")[0]):
+                a = None
+        chiave = re.sub(r"\W+", "", t.lower())   # stesso articolo da due fonti, anche con link diversi
+        if chiave in visti:
+            if a and "autore" not in visti[chiave]:
+                visti[chiave]["autore"] = a
+            if "?p=" in visti[chiave]["link"] and "?p=" not in l:   # meglio il link leggibile
+                visti[chiave]["link"] = l
             continue
         if len(recenti) == N_RECENTI:
             continue
         art = {"data": iso(d), "titolo": t, "link": l}
         if a:
             art["autore"] = a
-        visti[l] = art
+        visti[chiave] = art
         recenti.append(art)
     if recenti:
         out["recenti"] = recenti
@@ -602,7 +776,7 @@ def main():
     res = dict(vecchio.get("riviste", {}))
     t0 = time.time()
     with cf.ThreadPoolExecutor(a.workers) as ex:
-        futs = {ex.submit(analizza, r): r for r in todo}
+        futs = {ex.submit(analizza, r, res.get(r["id"], {})): r for r in todo}
         for i, f in enumerate(cf.as_completed(futs), 1):
             r = futs[f]
             try:
@@ -614,6 +788,9 @@ def main():
             if o.get("esito") != "ok" and prev.get("ultimo"):
                 o["ultimo"] = prev["ultimo"]
                 o["ultimo_da_controllo_precedente"] = True
+            # il logo già scaricato resta anche se oggi il sito non risponde
+            if "logo" not in o and prev.get("logo") and (ROOT / prev["logo"]["file"]).exists():
+                o["logo"] = prev["logo"]
             res[r["id"]] = o
             u = o.get("ultimo", {})
             print(f"[{i:3}/{len(todo)}] {r['id']:28} {o.get('esito',''):15} {u.get('data','')[:10]} {u.get('fonte','')}",

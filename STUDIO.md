@@ -50,7 +50,7 @@ Stati: **viva** (≤ 30 giorni) · **attiva** (≤ 6 mesi) · **dormiente** (6�
 Chi arriva sul sito non vuole decifrare un grafico: vuole sapere cosa leggere. Per questo la vista predefinita è la più semplice, e le visualizzazioni restano un "di più" per chi vuole il panorama dall'alto. Le schede in alto sono tre.
 
 - **Riviste (predefinita).** Una vetrina di schede, una per rivista, come copertine in edicola. Ognuna mostra il nome, una riga di descrizione, cosa pubblica in parole ("racconti · poesia") e l'**ultimo articolo**, con titolo cliccabile e "3 giorni fa". Si ordina per più recenti o dalla A alla Z. Non serve legenda e funziona bene su telefono. L'interruttore **Vista compatta** trasforma la vetrina in una tabella ordinabile, per chi preferisce l'elenco.
-- **Ultime uscite.** Un flusso cronologico degli articoli usciti nelle riviste: oggi, ieri, questa settimana, la settimana scorsa. Per ogni articolo ci sono il titolo (link diretto), la rivista, l'autore quando il feed lo dichiara e da quanto tempo è uscito. È la vista per l'uso quotidiano. Lo script salva gli ultimi 8 articoli di ogni rivista, ma solo dai segnali affidabili (WordPress, Substack, feed).
+- **Ultime uscite.** Un flusso cronologico degli articoli usciti nelle riviste: oggi, ieri, questa settimana, la settimana scorsa. Ogni articolo ha accanto il logo della rivista (o un monogramma, se il logo non è disponibile), poi rivista, autore quando il feed lo dichiara, e il titolo con link diretto. Il tempo è indicato una volta sola e in giorni di calendario: sotto "Oggi" e "Ieri" non si ripete, negli altri gruppi c'è il giorno preciso. La stessa regola vale in tutto il sito, così un articolo di ieri sera non risulta "oggi" da una parte e "ieri" dall'altra. È la vista per l'uso quotidiano. Lo script salva gli ultimi 8 articoli di ogni rivista, ma solo dai segnali affidabili (WordPress, Substack, feed).
 - **Esplora.** Le due visualizzazioni, con un selettore in alto a destra:
   - *Costellazione*: un grafo di forze in cui gli 11 poli-funzione stanno su un anello e ogni rivista è attratta dalle funzioni che svolge. Le monotematiche si raccolgono attorno al loro polo, le miste finiscono nel mezzo. Si vede dove il panorama è affollato (racconti) e dove è rado (traduzioni, podcast), al prezzo di qualche sovrapposizione al centro.
   - *Mappa*: la stessa informazione senza sovrapposizioni, con cerchi annidati. I gruppi sono per tipo, dentro ognuno i sottogruppi Vive, Attive, Da verificare, Ferme e Chiuse. Si naviga per zoom, con un percorso cliccabile in alto.
@@ -71,7 +71,7 @@ In ogni vista il clic su una rivista apre una scheda con descrizione, data e lin
 
 ### 6. Perché un sito statico
 
-Il sito non ha server né database: tre file e due JSON, ospitati su GitHub Pages. L'unica parte "viva" è GitHub Actions, che **ogni giorno** esegue lo script e salva `stato.json` se ci sono novità; GitHub Pages ripubblica il sito da solo. Si può anche lanciare a mano con *Run workflow* (vedi README).
+Il sito non ha server né database: tre file e due JSON, ospitati su GitHub Pages. L'unica parte "viva" è GitHub Actions, che **ogni giorno alle 10** esegue lo script e salva `stato.json` se ci sono novità; GitHub Pages ripubblica il sito da solo. Si può anche lanciare a mano con *Run workflow* (vedi README).
 
 ## Perimetro del catalogo (219 riviste)
 

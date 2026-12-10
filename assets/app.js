@@ -59,12 +59,39 @@
   const ripeti = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
   const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 
+  // Quanti giorni di calendario separano t da oggi (non quante ore): un articolo di ieri sera
+  // è "ieri" anche se è uscito meno di 24 ore fa. Usato da tutte le viste, così non si contraddicono.
+  function giorniDiCalendario(t) {
+    const oggi = new Date(); oggi.setHours(0, 0, 0, 0);
+    const g = new Date(t); g.setHours(0, 0, 0, 0);
+    return Math.max(0, Math.round((oggi - g) / DAY));
+  }
   function fa(giorni) {
     if (giorni == null) return "—";
-    if (giorni < 1) return "oggi";
-    if (giorni < 30) return rtf.format(-Math.round(giorni), "day");
-    if (giorni < 365) return rtf.format(-Math.round(giorni / 30.4), "month");
-    return rtf.format(-Math.round(giorni / 365), "year");
+    const n = giorniDiCalendario(Date.now() - giorni * DAY);
+    if (n === 0) return "oggi";
+    if (n === 1) return "ieri";
+    if (n < 30) return `${n} giorni fa`;
+    if (n < 365) { const m = Math.round(n / 30.4); return m <= 1 ? "un mese fa" : `${m} mesi fa`; }
+    const a = Math.round(n / 365); return a <= 1 ? "un anno fa" : `${a} anni fa`;
+  }
+
+  // ------------------------------------------------------------ loghi
+  const ARTICOLI = new Set(["il", "lo", "la", "i", "gli", "le", "l", "un", "una", "the"]);
+  function iniziali(nome) {
+    const parole = nome.replace(/[’']/g, " ").split(/[\s.\-–:|/]+/).filter((w) => /\p{L}/u.test(w));
+    const utili = parole.filter((w, i) => !(ARTICOLI.has(w.toLowerCase()) && i < parole.length - 1));
+    return (utili.slice(0, 2).map((w) => w.match(/\p{L}/u)[0]).join("") || nome[0]).toUpperCase();
+  }
+  // Tassello con il logo della rivista (scaricato una volta dallo script) o, se manca, un monogramma.
+  function logoHtml(r, cls = "") {
+    const l = r.s && r.s.logo;
+    const mono = `<span class="mono-t">${esc(iniziali(r.nome))}</span>`;
+    if (l && l.file && !r.s.sospetto) {   // niente logo da un dominio forse compromesso
+      return `<span class="logo t-${r.tipo} ${l.lato && l.lato < 48 ? "piccolo" : ""} ${cls}" aria-hidden="true">`
+        + `<img src="${esc(l.file)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('mono');this.remove()">${mono}</span>`;
+    }
+    return `<span class="logo mono t-${r.tipo} ${cls}" aria-hidden="true">${mono}</span>`;
   }
 
   // ------------------------------------------------------------ stato
@@ -166,7 +193,7 @@
       if (c && e.key === "Enter" && e.target === c) apriPannello(c.dataset.id);
     });
     $("#uscite").addEventListener("click", (e) => {
-      const b = e.target.closest("button.riv");
+      const b = e.target.closest("button.riv, button.logo-btn");
       if (b) { apriPannello(b.dataset.id); return; }
       if (e.target.closest("button.altri")) { quanteUscite += 60; disegnaUscite(); }
     });
@@ -558,7 +585,7 @@
     const p = $("#panel");
     p.innerHTML = `<button class="close" aria-label="Chiudi">×</button>
       <div class="kicker"><span class="dot" style="background:var(--c-${r.tipo})"></span>${esc(tipo.label)}${r.nata ? ` · dal ${r.nata}` : ""}</div>
-      <h2>${esc(r.nome)}</h2>
+      <div class="testa">${logoHtml(r, "grande")}<h2>${esc(r.nome)}</h2></div>
       <p class="desc">${esc(r.desc)}</p>
       <div class="vita">${vitaHtml}</div>
       <div class="actions">
@@ -697,7 +724,7 @@
       <article class="card t-${r.tipo}" data-id="${r.id}" tabindex="0" style="--i:${Math.min(i, 14)}">
         <div class="top"><span class="kind"><span class="dot" style="background:var(--c-${r.tipo})"></span>${esc(TIPI.find((t) => t.id === r.tipo).label)}</span>
           <span class="stato">${vitaGlyph(r.vita, colore(r.tipo))}${esc(V[r.vita].label)}</span></div>
-        <h3>${esc(r.nome)}</h3>
+        <div class="testa">${logoHtml(r)}<h3>${esc(r.nome)}</h3></div>
         <p class="d">${esc(r.desc)}</p>
         <p class="fn">${esc(r.funzioni.map((f) => F[f].label.toLowerCase()).join(" · "))}</p>
         ${ultimoHtml(r)}
@@ -712,15 +739,33 @@
   const GIORNI_USCITE = 45;
   let quanteUscite = 60;
 
+  // "admin", "redazione" o il nome stesso della rivista non sono autori: meglio non mostrarli
+  const NON_AUTORI = new Set(["admin", "administrator", "amministratore", "editor", "redazione", "staff",
+    "webmaster", "author", "autore", "autrice", "guest", "ospite", "user"]);
+  const semplifica = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+  function autoreValido(a, r) {
+    if (!a) return null;
+    const k = semplifica(a);
+    if (!k || NON_AUTORI.has(a.trim().toLowerCase()) || NON_AUTORI.has(k)) return null;
+    const host = semplifica((r.url || "").replace(/^https?:\/\/(www\.)?/, "").split("/")[0].split(".")[0]);
+    const nome = semplifica(r.nome);
+    if (k === nome || k === host || (k.length > 3 && (nome.includes(k) || host.includes(k)))) return null;
+    return a;
+  }
+
   function uscite() {
     const out = [];
     const limite = Date.now() - GIORNI_USCITE * DAY;
     R.filter((r) => passa(r) && !r.s.sospetto).forEach((r) => {
       const arts = r.s.recenti && r.s.recenti.length ? r.s.recenti
         : (r.ultimo && r.ultimo.titolo && r.ultimo.link && r.ultimo.fonte !== "manuale" ? [r.ultimo] : []);
+      const visti = new Set();   // lo stesso articolo può arrivare da due fonti con link diversi
       arts.forEach((a) => {
         const t = new Date(a.data).getTime();
-        if (t >= limite) out.push({ ...a, t, r });
+        const chiave = semplifica(a.titolo);
+        if (t < limite || visti.has(chiave)) return;
+        visti.add(chiave);
+        out.push({ ...a, autore: autoreValido(a.autore, r), t, r });
       });
     });
     return out.sort((a, b) => b.t - a.t);
@@ -737,10 +782,10 @@
     return s;
   }
 
+  const fmtGiornoSett = new Intl.DateTimeFormat("it-IT", { weekday: "long", day: "numeric" });
+  const fmtGiornoMese = new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "long" });
   function etichettaGiorno(t) {
-    const oggi = new Date(); oggi.setHours(0, 0, 0, 0);
-    const g = new Date(t); g.setHours(0, 0, 0, 0);
-    const diff = Math.round((oggi - g) / DAY);
+    const diff = giorniDiCalendario(t);
     if (diff <= 0) return "Oggi";
     if (diff === 1) return "Ieri";
     if (diff < 7) return "Questa settimana";
@@ -760,9 +805,15 @@
     items.forEach((a, i) => {
       const gl = etichettaGiorno(a.t);
       if (gl !== gruppo) { html += `${gruppo ? "</ol>" : ""}<h3 class="giorno">${gl}</h3><ol class="flusso">`; gruppo = gl; }
-      html += `<li class="usc" style="--i:${Math.min(i % 60, 14)}">
-        <a class="tt" href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.titolo)}</a>
-        <div class="meta"><button class="riv" type="button" data-id="${a.r.id}"><span class="dot" style="background:var(--c-${a.r.tipo})"></span>${esc(a.r.nome)}</button>${a.autore ? ` <span class="sep">·</span> ${esc(a.autore)}` : ""} <span class="sep">·</span> <span class="quando">${fa((Date.now() - a.t) / DAY)}</span></div>
+      // sotto "Oggi" e "Ieri" il giorno è già detto; negli altri gruppi si indica il giorno preciso
+      const n = giorniDiCalendario(a.t);
+      const giorno = n <= 1 ? "" : (n < 14 ? fmtGiornoSett : fmtGiornoMese).format(new Date(a.t));
+      html += `<li class="usc t-${a.r.tipo}" style="--i:${Math.min(i % 60, 14)}">
+        <button class="logo-btn" type="button" data-id="${a.r.id}" title="Scheda di ${esc(a.r.nome)}">${logoHtml(a.r)}</button>
+        <div class="corpo">
+          <div class="meta"><button class="riv" type="button" data-id="${a.r.id}">${esc(a.r.nome)}</button>${a.autore ? `<span class="sep">·</span><span class="aut">${esc(a.autore)}</span>` : ""}${giorno ? `<span class="giorno-art">${giorno}</span>` : ""}</div>
+          <a class="tt" href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.titolo)}</a>
+        </div>
       </li>`;
     });
     html += "</ol>";
