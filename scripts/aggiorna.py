@@ -11,7 +11,7 @@ Segnali, dal più affidabile al più indiziario:
 
 Regola: "ultimo" = il segnale forte più recente; se un segnale debole è più
 recente di oltre 7 giorni lo si usa comunque, marcato come "stima".
-Solo libreria standard: gira su GitHub Actions senza installare nulla.
+Solo libreria standard, più Pillow (facoltativo) per controllare e normalizzare i loghi.
 
 Uso:  python scripts/aggiorna.py [--solo id1,id2] [--workers 16]
 """
@@ -462,19 +462,110 @@ def from_homepage(page, host, sezione=None):
 # Il logo di ogni rivista si scarica UNA volta e si salva in assets/loghi/<id>.<ext>;
 # ai giri successivi si riusa il file. Se non si trova, si riprova dopo RIPROVA_LOGO.
 LOGHI = ROOT / "assets" / "loghi"
-LOGO_MAX = 250_000
+LOGO_MAX = 600_000
+LOGO_LATO = 256          # i loghi nuovi si salvano in PNG, al massimo 256 px di lato
 RIPROVA_LOGO = dt.timedelta(days=14)
+# Icone di piattaforma (WordPress, Wix, Blogger, Drupal...): non sono il logo della rivista.
+GENERICI_DIR = ROOT / "scripts" / "loghi_generici"
+GENERICI_URL = re.compile(r"wp-includes/images/w-logo|//s\d\.wp\.com/i/|wordpress\.com/i/|/misc/favicon\.ico"
+                          r"|wix\.com/favicon|parastorage\.com/client/pfavico|blogger\.com/favicon"
+                          r"|squarespace\.com/universal/default-favicon", re.I)
+GENERICI_SHA = set()     # impronte di icone trovate identiche su riviste diverse (da stato.json)
+
+try:  # Pillow serve a riconoscere icone generiche o vuote e a normalizzare i file; senza, si fa a meno
+    from PIL import Image, ImageStat
+except ImportError:
+    Image = None
+
+
+def _su_bianco(im):
+    im = im.convert("RGBA")
+    bg = Image.new("RGBA", im.size, (255, 255, 255, 255))
+    bg.alpha_composite(im)
+    return bg.convert("RGB")
+
+
+def _dhash(im):
+    g = _su_bianco(im).convert("L").resize((9, 8), Image.LANCZOS)
+    p = list(g.tobytes())
+    return sum(1 << i for i in range(64) if p[(i // 8) * 9 + i % 8] > p[(i // 8) * 9 + i % 8 + 1])
+
+
+_DHASH_GENERICI = None
+
+
+def _dhash_generici():
+    global _DHASH_GENERICI
+    if _DHASH_GENERICI is None:
+        _DHASH_GENERICI = []
+        for f in sorted(GENERICI_DIR.glob("*")) if Image else []:
+            try:
+                _DHASH_GENERICI.append(_dhash(Image.open(f)))
+            except Exception:
+                pass
+    return _DHASH_GENERICI
+
+
+def sha(b):
+    import hashlib
+    return hashlib.sha1(b).hexdigest()
+
+
+def generico(b):
+    """True se l'immagine è un'icona di piattaforma, vuota (tutta bianca, trasparente o di un
+    solo colore) o già vista identica su un'altra rivista."""
+    if sha(b) in GENERICI_SHA:
+        return True
+    if not Image:
+        return False
+    try:
+        import io
+        im = Image.open(io.BytesIO(b))
+        im.load()
+    except Exception:
+        return False
+    if max(ImageStat.Stat(_su_bianco(im)).stddev) < 8:
+        return True
+    h = _dhash(im)
+    return any(bin(h ^ g).count("1") <= 6 for g in _dhash_generici())
+
+
+def normalizza(b):
+    """-> (bytes PNG, larghezza, altezza): toglie i margini vuoti e riduce a LOGO_LATO px.
+    Senza Pillow restituisce l'originale."""
+    if not Image:
+        return None
+    try:
+        import io
+        im = Image.open(io.BytesIO(b))
+        im.load()
+        im = im.convert("RGBA")
+        bianco = _su_bianco(im)
+        fondo = Image.new("RGB", im.size, (255, 255, 255))
+        from PIL import ImageChops
+        box = ImageChops.difference(bianco, fondo).convert("L").point(lambda v: 255 if v > 12 else 0).getbbox()
+        if box and (box[2] - box[0]) * (box[3] - box[1]) < im.width * im.height:
+            m = max(1, round(max(box[2] - box[0], box[3] - box[1]) * .04))  # un filo di respiro
+            box = (max(0, box[0] - m), max(0, box[1] - m), min(im.width, box[2] + m), min(im.height, box[3] + m))
+            im = im.crop(box)
+        im.thumbnail((LOGO_LATO, LOGO_LATO), Image.LANCZOS)
+        out = io.BytesIO()
+        im.save(out, "PNG", optimize=True)
+        return out.getvalue(), im.width, im.height
+    except Exception:
+        return None
 
 
 def fetch_bin(url):
-    """GET di un'immagine -> bytes o None. Stesse protezioni di fetch (redirect, domini bloccati)."""
-    if bloccato(url):
+    """GET di un'immagine -> bytes o None. Stesse protezioni di fetch (redirect, domini bloccati).
+    Scarta anche le icone generiche riconoscibili dall'indirizzo, pure dopo un redirect."""
+    if bloccato(url) or GENERICI_URL.search(url):
         return None
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "image/avif,image/webp,image/png,image/*;q=0.8"})
     for ctx in (None, "lax"):
         try:
             with _OPENERS[ctx].open(req, timeout=TIMEOUT) as r:
-                if r.status != 200:
+                if r.status != 200 or GENERICI_URL.search(r.geturl()):
                     return None
                 data = r.read(LOGO_MAX + 1)
                 return data if len(data) <= LOGO_MAX else None
@@ -505,16 +596,17 @@ def formato_immagine(b):
     return None
 
 
-def lato_immagine(b, fmt):
-    """Lato minore in pixel, se ricavabile dall'intestazione (serve a scartare le icone minuscole)."""
+def dim_immagine(b, fmt):
+    """(larghezza, altezza) in pixel, se ricavabili dall'intestazione."""
     try:
         if fmt == "png":
-            return min(struct.unpack(">II", b[16:24]))
+            return struct.unpack(">II", b[16:24])
         if fmt == "gif":
-            return min(struct.unpack("<HH", b[6:10]))
+            return struct.unpack("<HH", b[6:10])
         if fmt == "ico":
             n = struct.unpack("<H", b[4:6])[0]
-            return max((b[6 + 16 * i] or 256) for i in range(min(n, 20)))
+            lato = max((b[6 + 16 * i] or 256) for i in range(min(n, 20)))
+            return lato, lato
         if fmt == "jpg":
             i = 2
             while i < len(b) - 9:
@@ -524,16 +616,16 @@ def lato_immagine(b, fmt):
                 m = b[i + 1]
                 if m in (0xC0, 0xC1, 0xC2):
                     h, w = struct.unpack(">HH", b[i + 5:i + 9])
-                    return min(h, w)
+                    return w, h
                 i += 2 + struct.unpack(">H", b[i + 2:i + 4])[0]
         if fmt == "webp":
             if b[12:16] == b"VP8X":
                 w = int.from_bytes(b[24:27], "little") + 1
                 h = int.from_bytes(b[27:30], "little") + 1
-                return min(w, h)
+                return w, h
             if b[12:16] == b"VP8 ":
                 w, h = struct.unpack("<HH", b[26:30])
-                return min(w & 0x3FFF, h & 0x3FFF)
+                return w & 0x3FFF, h & 0x3FFF
     except Exception:
         return None
     return None
@@ -544,17 +636,56 @@ def _attr(tag, nome):
     return html.unescape(m.group(1)).strip() if m else ""
 
 
+NON_LOGO = re.compile(r"sponsor|partner|patrocin|footer|payment|paypal|facebook|instagram|twitter|linkedin"
+                      r"|youtube|whatsapp|telegram|social|badge|banner|cookie|siae|creative-?commons|gravatar", re.I)
+
+
+def _src_img(tag, base):
+    """L'indirizzo vero di un <img>, anche se caricato in differita (data-src, srcset)."""
+    for nome in ("data-lazy-src", "data-src", "src"):
+        v = _attr(tag, nome)
+        if v and not v.startswith("data:"):
+            return urllib.parse.urljoin(base, v)
+    for nome in ("data-srcset", "srcset"):
+        v = _attr(tag, nome)
+        if v:
+            return urllib.parse.urljoin(base, v.split(",")[0].split()[0])
+    return None
+
+
+def _wp_media(wp_root, mid):
+    """URL di un'immagine della libreria media WordPress, in una misura adatta a un logo."""
+    st, _, txt, _ = fetch(wp_root.rstrip("/") + f"/wp/v2/media/{int(mid)}", "application/json")
+    if st != 200:
+        return None
+    try:
+        j = json.loads(txt)
+        misure = (j.get("media_details") or {}).get("sizes") or {}
+        adatte = [m for m in misure.values() if isinstance(m, dict) and 150 <= max(m.get("width", 0), m.get("height", 0)) <= 600]
+        if adatte:
+            return min(adatte, key=lambda m: max(m["width"], m["height"]))["source_url"]
+        return j.get("source_url")
+    except Exception:
+        return None
+
+
 def candidati_logo(page, final, origin, wp_root):
-    """Possibili loghi in ordine di preferenza: icona del sito WordPress (di solito 512px),
-    apple-touch-icon (180px), <link rel=icon> dal più grande, infine i percorsi standard."""
+    """Possibili loghi in ordine di preferenza. Prima le icone quadrate grandi (icona del sito
+    WordPress, apple-touch-icon, <link rel=icon> ampie), poi il logo vero e proprio (logo del tema
+    WordPress, <img> con "logo" nella classe o nel nome), infine favicon piccole e percorsi standard.
+    Le icone generiche vengono scartate più avanti, così si passa al candidato successivo."""
     cand = []
     if wp_root:
         st, _, txt, _ = fetch(wp_root.rstrip("/") + "/", "application/json")
         if st == 200:
             try:
-                icona = json.loads(txt).get("site_icon_url")
-                if icona:
-                    cand.append((0, 512, icona))
+                j = json.loads(txt)
+                if j.get("site_icon_url"):
+                    cand.append((0, 512, j["site_icon_url"]))
+                if isinstance(j.get("site_logo"), int) and j["site_logo"] > 0:
+                    u = _wp_media(wp_root, j["site_logo"])
+                    if u:
+                        cand.append((3, 300, u))
             except Exception:
                 pass
     for m in re.finditer(r"<link\b[^>]*>", page[:200_000], re.I):
@@ -567,46 +698,75 @@ def candidati_logo(page, final, origin, wp_root):
         if "apple-touch-icon" in rel:
             cand.append((1, lato or 180, urllib.parse.urljoin(final, href)))
         elif "icon" in rel.split():
-            cand.append((2, lato or 32, urllib.parse.urljoin(final, href)))
-    cand.append((3, 180, origin + "/apple-touch-icon.png"))
-    cand.append((4, 32, origin + "/favicon.ico"))
+            cand.append((2 if lato >= 96 else 5, lato or 32, urllib.parse.urljoin(final, href)))
+    n_img = 0
+    for m in re.finditer(r"<img\b[^>]*>", page[:300_000], re.I):
+        tag = m.group(0)
+        src = _src_img(tag, final)
+        if not src:
+            continue
+        nomi = " ".join((_attr(tag, "class"), _attr(tag, "id"), _attr(tag, "alt"),
+                         urllib.parse.urlparse(src).path.rsplit("/", 1)[-1]))
+        if "logo" not in nomi.lower() or NON_LOGO.search(nomi) or src.lower().split("?")[0].endswith(".svg"):
+            continue
+        cand.append((3 if "custom-logo" in nomi else 4, 200 - n_img, src))
+        n_img += 1
+        if n_img == 3:
+            break
+    cand.append((6, 180, origin + "/apple-touch-icon.png"))
+    cand.append((7, 32, origin + "/favicon.ico"))
     cand.sort(key=lambda c: (c[0], -c[1]))
     return list(dict.fromkeys(u for _, _, u in cand))
+
+
+def _info_logo(f, w, h):
+    info = {"file": f.relative_to(ROOT).as_posix()}
+    if w and h:
+        info.update(w=w, h=h, lato=min(w, h))
+    return info
 
 
 def logo(r, page, final, origin, wp_root, prev):
     """Restituisce (campo 'logo' per stato.json o None, data dell'ultimo tentativo o None)."""
     esistente = next(iter(sorted(LOGHI.glob(f"{r['id']}.*"))), None)
-    if esistente:  # già scaricato: si riusa
-        info = {"file": esistente.relative_to(ROOT).as_posix()}
-        lato = (prev.get("logo") or {}).get("lato")
-        if lato:
-            info["lato"] = lato
-        return info, None
-    t = parse_date(prev.get("logo_tentato"))
-    if t and NOW - t < RIPROVA_LOGO:
-        return None, prev["logo_tentato"]
+    if esistente:
+        if not generico(esistente.read_bytes()):  # già scaricato e valido: si riusa
+            vecchio = prev.get("logo") or {}
+            info = {"file": esistente.relative_to(ROOT).as_posix()}
+            info.update({k: vecchio[k] for k in ("w", "h", "lato") if vecchio.get(k)})
+            return info, None
+        esistente.unlink()       # era un'icona generica: si cerca di nuovo, subito
+    else:
+        t = parse_date(prev.get("logo_tentato"))
+        if t and NOW - t < RIPROVA_LOGO:
+            return None, prev["logo_tentato"]
     migliore = None
-    for u in candidati_logo(page, final, origin, wp_root)[:6]:
+    for u in candidati_logo(page, final, origin, wp_root)[:10]:
         b = fetch_bin(u)
         fmt = formato_immagine(b) if b else None
-        if not fmt:
+        if not fmt or generico(b):
             continue
-        lato = lato_immagine(b, fmt)
-        if not migliore or (lato or 0) > (migliore[2] or 0):
-            migliore = (b, fmt, lato)
-        if lato and lato >= 96:  # abbastanza nitido: basta così
+        n = normalizza(b)
+        if n:
+            b, fmt, (w, h) = n[0], "png", n[1:]
+        else:
+            w, h = dim_immagine(b, fmt) or (0, 0)
+        if w and h and max(w, h) / min(w, h) > 3.2:   # striscione troppo largo per un riquadro
+            continue
+        voto = (w * h) ** .5 if w and h else 0
+        if not migliore or voto > migliore[0]:
+            migliore = (voto, b, fmt, w, h)
+        if voto >= 96:  # abbastanza nitido: basta così
             break
     if not migliore:
         return None, iso(NOW)
-    b, fmt, lato = migliore
+    _, b, fmt, w, h = migliore
     LOGHI.mkdir(parents=True, exist_ok=True)
+    for vecchio in LOGHI.glob(f"{r['id']}.*"):
+        vecchio.unlink()
     f = LOGHI / f"{r['id']}.{fmt}"
     f.write_bytes(b)
-    info = {"file": f.relative_to(ROOT).as_posix()}
-    if lato:
-        info["lato"] = lato
-    return info, None
+    return _info_logo(f, w, h), None
 
 
 # ---------------------------------------------------------------- per rivista
@@ -774,6 +934,7 @@ def main():
     vecchio = json.loads(STATO.read_text(encoding="utf-8")) if STATO.exists() else {"riviste": {}}
     todo = [r for r in riviste if not a.solo or r["id"] in a.solo.split(",")]
     res = dict(vecchio.get("riviste", {}))
+    GENERICI_SHA.update(vecchio.get("loghi_generici", []))
     t0 = time.time()
     with cf.ThreadPoolExecutor(a.workers) as ex:
         futs = {ex.submit(analizza, r, res.get(r["id"], {})): r for r in todo}
@@ -789,23 +950,49 @@ def main():
                 o["ultimo"] = prev["ultimo"]
                 o["ultimo_da_controllo_precedente"] = True
             # il logo già scaricato resta anche se oggi il sito non risponde
-            if "logo" not in o and prev.get("logo") and (ROOT / prev["logo"]["file"]).exists():
-                o["logo"] = prev["logo"]
+            f_logo = ROOT / (prev.get("logo") or {}).get("file", "-")
+            if "logo" not in o and f_logo.is_file():
+                if generico(f_logo.read_bytes()):
+                    f_logo.unlink()
+                else:
+                    o["logo"] = prev["logo"]
             res[r["id"]] = o
             u = o.get("ultimo", {})
             print(f"[{i:3}/{len(todo)}] {r['id']:28} {o.get('esito',''):15} {u.get('data','')[:10]} {u.get('fonte','')}",
                   flush=True)
             if i % 20 == 0:  # salvataggio progressivo: un'interruzione non butta via il lavoro
                 salva(res, riviste)
+    doppioni_loghi(res, riviste)
     salva(res, riviste)
     print(f"Fatto in {time.time() - t0:.0f}s -> {STATO}")
+
+
+def doppioni_loghi(res, riviste):
+    """Lo stesso file su riviste di domini diversi è un'icona di piattaforma (tema, hosting...):
+    lo si toglie e se ne ricorda l'impronta, così al prossimo giro si cerca il logo vero."""
+    host = {r["id"]: _host(r["url"]) for r in riviste if r.get("url")}
+    gruppi = {}
+    for k, o in res.items():
+        f = ROOT / (o.get("logo") or {}).get("file", "-")
+        if k in host and f.is_file():
+            gruppi.setdefault(sha(f.read_bytes()), []).append((k, f))
+    for h, voci in gruppi.items():
+        if len({host[k] for k, _ in voci}) < 2:
+            continue
+        GENERICI_SHA.add(h)
+        for k, f in voci:
+            print(f"logo generico (uguale su {len(voci)} riviste): {k}", flush=True)
+            f.unlink(missing_ok=True)
+            res[k].pop("logo", None)
+            res[k].pop("logo_tentato", None)
 
 
 def salva(res, riviste):
     ids = {r["id"] for r in riviste}
     out = {k: v for k, v in sorted(res.items()) if k in ids}
     tmp = STATO.with_suffix(".tmp")
-    tmp.write_text(json.dumps({"aggiornato": iso(NOW), "riviste": out}, ensure_ascii=False, indent=1),
+    tmp.write_text(json.dumps({"aggiornato": iso(NOW), "riviste": out, "loghi_generici": sorted(GENERICI_SHA)},
+                              ensure_ascii=False, indent=1),
                    encoding="utf-8")
     tmp.replace(STATO)
 

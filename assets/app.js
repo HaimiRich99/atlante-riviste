@@ -88,7 +88,9 @@
     const l = r.s && r.s.logo;
     const mono = `<span class="mono-t">${esc(iniziali(r.nome))}</span>`;
     if (l && l.file && !r.s.sospetto) {   // niente logo da un dominio forse compromesso
-      return `<span class="logo t-${r.tipo} ${l.lato && l.lato < 48 ? "piccolo" : ""} ${cls}" aria-hidden="true">`
+      const lungo = Math.max(l.w || l.lato || 0, l.h || l.lato || 0);
+      const forma = (lungo && lungo < 48 ? "piccolo " : "") + (l.w && l.h && l.w / l.h > 1.5 ? "largo" : "");
+      return `<span class="logo t-${r.tipo} ${forma} ${cls}" aria-hidden="true">`
         + `<img src="${esc(l.file)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('mono');this.remove()">${mono}</span>`;
     }
     return `<span class="logo mono t-${r.tipo} ${cls}" aria-hidden="true">${mono}</span>`;

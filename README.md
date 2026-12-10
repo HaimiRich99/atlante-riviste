@@ -59,7 +59,14 @@ Va fatto da una rete che non filtri i siti: su una rete aziendale molte riviste 
 **Cose da sapere**
 - GitHub sospende i workflow programmati dei repository **pubblici** dopo 60 giorni senza attività. Finché le riviste pubblicano, il workflow stesso fa un commit quasi ogni giorno e questo non succede. Se dovesse succedere, GitHub manda un'email e basta riattivarlo dalla scheda *Actions*.
 - Se un giro fallisce, GitHub manda un'email al proprietario del repository e il sito resta com'era: niente si rompe.
-- I **loghi** si scaricano una volta sola: icona del sito WordPress, apple-touch-icon o favicon, solo PNG, JPG, GIF, WebP o ICO (gli SVG sono scartati perché possono contenere codice). Per aggiornarne uno, cancella il file in `assets/loghi/`: verrà riscaricato al giro successivo. Se un logo non si trova, lo script riprova dopo 14 giorni e intanto la pagina mostra un monogramma.
+- I **loghi** si scaricano una volta sola. Lo script prova nell'ordine: icona del sito WordPress, apple-touch-icon, favicon grandi, logo del tema WordPress, immagini con "logo" nel nome o nella classe, favicon piccole. Accetta solo PNG, JPG, GIF, WebP o ICO: gli SVG sono scartati perché possono contenere codice. Ogni logo viene ritagliato dei margini vuoti e salvato in PNG.
+- Le **icone generiche** vengono scartate e lo script passa al candidato successivo:
+  - icone di piattaforma (WordPress, Wix, Blogger, Drupal), riconosciute dall'indirizzo o confrontando l'immagine con i modelli in `scripts/loghi_generici/`;
+  - immagini vuote: tutte bianche, trasparenti o di un solo colore;
+  - file identici trovati su riviste di domini diversi, la cui impronta resta in `stato.json` alla voce `loghi_generici`.
+
+  Se ne compare un'altra, basta aggiungerne una copia in `scripts/loghi_generici/`.
+- Per aggiornare un logo, cancella il file in `assets/loghi/`: verrà riscaricato al giro successivo. Se un logo non si trova, lo script riprova dopo 14 giorni e intanto la pagina mostra un monogramma.
 - Il catalogo (`data/riviste.json`) non si aggiorna da solo: nuove riviste, chiusure e correzioni si fanno a mano (vedi sotto).
 
 ## Vedere il sito in locale

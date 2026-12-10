@@ -565,6 +565,7 @@ body { transition: background-color .3s ease, color .3s ease; }
 .logo.t-mista { --c: var(--c-mista); }
 .logo img { width: 100%; height: 100%; object-fit: contain; padding: 6px; display: block; }
 .logo.piccolo img { width: 55%; height: 55%; padding: 0; }   /* favicon minuscole: niente sgranature */
+.logo.largo img { padding: 3px; }                             /* scritte orizzontali: più spazio */
 .logo .mono-t { display: none; }
 /* monogramma: le iniziali in corsivo su un tassello del colore del tipo */
 .logo.mono {

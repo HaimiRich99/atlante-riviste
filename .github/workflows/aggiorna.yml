@@ -40,6 +40,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Pillow, per controllare i loghi
+        if: steps.orario.outputs.salta != '1'
+        run: pip install --quiet pillow
+
       - name: Controlla le riviste
         if: steps.orario.outputs.salta != '1'
         run: python scripts/aggiorna.py --workers 8
