@@ -636,8 +636,11 @@ def _attr(tag, nome):
     return html.unescape(m.group(1)).strip() if m else ""
 
 
-NON_LOGO = re.compile(r"sponsor|partner|patrocin|footer|payment|paypal|facebook|instagram|twitter|linkedin"
-                      r"|youtube|whatsapp|telegram|social|badge|banner|cookie|siae|creative-?commons|gravatar", re.I)
+NON_LOGO = re.compile(r"sponsor|partner|patrocin|footer|payment|paypal|facebook|\bfb\b|instagram|\big\b|twitter"
+                      r"|linkedin|youtube|whatsapp|telegram|tiktok|spotify|pinterest|tumblr|social|badge|banner"
+                      r"|cookie|siae|creative-?commons|gravatar", re.I)
+# "logo" come parola a sé (logo.png, site-logo, custom-logo), non dentro "decalogo" o "catalogo"
+PAROLA_LOGO = re.compile(r"(?<![a-z])logo|(?:site|main|header|brand)logo", re.I)
 
 
 def _src_img(tag, base):
@@ -660,8 +663,13 @@ def _wp_media(wp_root, mid):
         return None
     try:
         j = json.loads(txt)
-        misure = (j.get("media_details") or {}).get("sizes") or {}
-        adatte = [m for m in misure.values() if isinstance(m, dict) and 150 <= max(m.get("width", 0), m.get("height", 0)) <= 600]
+        md = j.get("media_details") or {}
+        misure = md.get("sizes") or {}
+        prop = (md.get("width") or 1) / (md.get("height") or 1)
+        # solo le misure in proporzione: "thumbnail" e simili sono ritagli a quadrato che tagliano le scritte
+        adatte = [m for nome, m in misure.items() if isinstance(m, dict) and "thumb" not in nome
+                  and m.get("width") and m.get("height") and abs(m["width"] / m["height"] / prop - 1) < .03
+                  and 150 <= max(m["width"], m["height"]) <= 600]
         if adatte:
             return min(adatte, key=lambda m: max(m["width"], m["height"]))["source_url"]
         return j.get("source_url")
@@ -707,7 +715,7 @@ def candidati_logo(page, final, origin, wp_root):
             continue
         nomi = " ".join((_attr(tag, "class"), _attr(tag, "id"), _attr(tag, "alt"),
                          urllib.parse.urlparse(src).path.rsplit("/", 1)[-1]))
-        if "logo" not in nomi.lower() or NON_LOGO.search(nomi) or src.lower().split("?")[0].endswith(".svg"):
+        if not PAROLA_LOGO.search(nomi) or NON_LOGO.search(nomi) or src.lower().split("?")[0].endswith(".svg"):
             continue
         cand.append((3 if "custom-logo" in nomi else 4, 200 - n_img, src))
         n_img += 1
