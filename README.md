@@ -6,12 +6,14 @@ Scelte e metodo sono spiegati in [STUDIO.md](STUDIO.md).
 ## Struttura
 
 ```
-index.html               la pagina
-assets/style.css         stile (tema chiaro predefinito, tema scuro a scelta)
-assets/app.js            viste Riviste, Ultime uscite, Esplora; scheda di dettaglio (D3 v7)
+index.html               la pagina: manifesto delle forme, Riviste, Ultime uscite, scheda di ogni rivista
+progetto.html            "Il progetto": spiegazione per chi visita, segnalazioni, crediti
+assets/style.css         stile (forme e colori per genere, un solo carattere: Bricolage Grotesque)
+assets/app.js            logica della pagina, senza librerie esterne
 data/riviste.json        catalogo curato a mano: una rivista per riga
 data/stato.json          generato da scripts/aggiorna.py: non modificare a mano
-scripts/aggiorna.py      controlla date e ultimi articoli (solo libreria standard di Python)
+scripts/aggiorna.py      controlla date, ultimi articoli con estratto e loghi (Python, più Pillow per i loghi)
+scripts/loghi_generici/  icone di piattaforma da scartare quando si cercano i loghi
 .github/workflows/       aggiornamento automatico ogni giorno alle 10
 assets/loghi/            loghi delle riviste (generati dallo script)
 ```

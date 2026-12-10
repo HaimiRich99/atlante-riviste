@@ -161,6 +161,28 @@ def clean(s, n=160):
     return re.sub(r"\s+", " ", s)[:n]
 
 
+ESTRATTO_MAX = 220
+_CODA = re.compile(r"(\[\s*(…|\.\.\.|&hellip;)\s*\]|\b(continua a leggere|leggi tutto|read more|leggi di più)\b.*$"
+                   r"|l'articolo .{0,200} proviene da .*$|the post .{0,200} appeared first on .*$)", re.I | re.S)
+
+
+def estratto(s, titolo=None):
+    """Le prime righe di un articolo, in testo semplice, per l'anteprima nella pagina.
+    Toglie HTML, i "[…]" e i "Continua a leggere" dei feed, e taglia a fine parola."""
+    if not s:
+        return None
+    s = re.sub(r"<(script|style)\b.*?</\1>", " ", s, flags=re.I | re.S)
+    s = html.unescape(re.sub(r"<[^>]+>", " ", s))
+    s = _CODA.sub("", re.sub(r"\s+", " ", s)).strip(" \u00a0-–—:")
+    if titolo and s.lower().startswith(titolo.lower()):
+        s = s[len(titolo):].strip(" \u00a0-–—:.")
+    if len(s) < 40:          # troppo poco per dire qualcosa
+        return None
+    if len(s) > ESTRATTO_MAX:
+        s = s[:ESTRATTO_MAX].rsplit(" ", 1)[0].rstrip(",;:.–—-") + "…"
+    return s
+
+
 # ---------------------------------------------------------------- segnali
 WP_TIPI_ESCLUSI = {"pages", "media", "blocks", "templates", "template-parts", "navigation",
                    "menu-items", "font-families", "font-faces", "global-styles", "wp_pattern",
@@ -175,7 +197,7 @@ def _wp_url(api_root, route, query):
 
 
 def _wp_latest(api_root, rest_base):
-    st, _, txt, _ = fetch(_wp_url(api_root, f"wp/v2/{rest_base}", f"per_page={N_RECENTI}&_fields=date_gmt,date,link,title"),
+    st, _, txt, _ = fetch(_wp_url(api_root, f"wp/v2/{rest_base}", f"per_page={N_RECENTI}&_fields=date_gmt,date,link,title,excerpt"),
                           "application/json")
     if st != 200:
         return None
@@ -191,11 +213,12 @@ def _wp_latest(api_root, rest_base):
             continue
         d = parse_date((p.get("date_gmt") + "Z") if p.get("date_gmt") else p.get("date"))
         if d:
-            recenti.append((d, clean((p.get("title") or {}).get("rendered")), p.get("link"), None))
+            t = clean((p.get("title") or {}).get("rendered"))
+            recenti.append((d, t, p.get("link"), None, estratto((p.get("excerpt") or {}).get("rendered"), t)))
     if not recenti:
         return None
     recenti.sort(key=lambda x: x[0], reverse=True)
-    d, titolo, link, _ = recenti[0]
+    d, titolo, link = recenti[0][:3]
     sig = {"fonte": "wordpress", "data": d, "titolo": titolo, "link": link, "tipo_wp": rest_base,
            "recenti": recenti}
     after = (NOW - FINESTRA).strftime("%Y-%m-%dT%H:%M:%S")
@@ -257,7 +280,8 @@ def from_substack(base):
     ds.sort(key=lambda x: x[0], reverse=True)
     d, p = ds[0]
     recenti = [(x[0], clean(x[1].get("title")), x[1].get("canonical_url"),
-                ", ".join(b.get("name", "") for b in (x[1].get("publishedBylines") or []) if b.get("name")) or None)
+                ", ".join(b.get("name", "") for b in (x[1].get("publishedBylines") or []) if b.get("name")) or None,
+                estratto(x[1].get("subtitle") or x[1].get("description"), clean(x[1].get("title"))))
                for x in ds[:N_RECENTI]]
     return {"fonte": "substack", "data": d, "titolo": clean(p.get("title")),
             "link": p.get("canonical_url"), "n90": sum(1 for x in ds if NOW - x[0] <= FINESTRA),
@@ -269,7 +293,7 @@ def _local(tag):
 
 
 def parse_feed(txt):
-    """Restituisce lista di (data, titolo, link, autore) da RSS o Atom."""
+    """Restituisce lista di (data, titolo, link, autore, estratto) da RSS o Atom."""
     try:
         root = ET.fromstring(txt.encode("utf-8", "replace") if isinstance(txt, str) else txt)
     except ET.ParseError:
@@ -288,6 +312,7 @@ def parse_feed(txt):
         if _local(el.tag) not in ("item", "entry"):
             continue
         d = titolo = link = autore = None
+        sommario = contenuto = None
         for c in el:
             n = _local(c.tag)
             if n in ("pubdate", "published", "date", "issued") and not d:
@@ -304,8 +329,12 @@ def parse_feed(txt):
                 nome = next((x.text for x in c if _local(x.tag) == "name"), None) or c.text
                 if nome and "@" not in nome:
                     autore = clean(nome, 80)
+            elif n in ("description", "summary") and not sommario:
+                sommario = c.text
+            elif n in ("encoded", "content") and not contenuto:
+                contenuto = c.text
         if d:
-            items.append((d, titolo, link, autore))
+            items.append((d, titolo, link, autore, estratto(sommario, titolo) or estratto(contenuto, titolo)))
     return items
 
 
@@ -318,7 +347,7 @@ def from_feeds(candidates):
         if not items:
             continue
         items.sort(key=lambda x: x[0], reverse=True)
-        d, t, l, _ = items[0]
+        d, t, l = items[0][:3]
         n90 = sum(1 for x in items if NOW - x[0] <= FINESTRA)
         return {"fonte": "feed", "data": d, "titolo": t, "link": l, "feed": fu,
                 "n90": n90, "n90_min": n90 == len(items) and len(items) >= 10,
@@ -898,7 +927,7 @@ def analizza(r, prev=None):
     # ultimi articoli (dai soli segnali affidabili), senza doppioni
     visti, recenti = {}, []
     nome_sito = re.sub(r"[^a-z0-9]", "", (r.get("nome") or "").lower())
-    for d, t, l, a in sorted((x for s_ in forti for x in s_.get("recenti", [])), key=lambda x: x[0], reverse=True):
+    for d, t, l, a, e in sorted((x for s_ in forti for x in s_.get("recenti", [])), key=lambda x: x[0], reverse=True):
         if not (t and l) or bloccato(l):
             continue
         if a:  # "admin", "redazione" o il nome della rivista non sono autori
@@ -911,12 +940,16 @@ def analizza(r, prev=None):
                 visti[chiave]["autore"] = a
             if "?p=" in visti[chiave]["link"] and "?p=" not in l:   # meglio il link leggibile
                 visti[chiave]["link"] = l
+            if e and "estratto" not in visti[chiave]:
+                visti[chiave]["estratto"] = e
             continue
         if len(recenti) == N_RECENTI:
             continue
         art = {"data": iso(d), "titolo": t, "link": l}
         if a:
             art["autore"] = a
+        if e:
+            art["estratto"] = e
         visti[chiave] = art
         recenti.append(art)
     if recenti:
