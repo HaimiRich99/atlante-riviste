@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Il progetto · Atlante delle riviste</title>
-  <meta name="description" content="Che cos'è l'Atlante delle riviste, come si legge e chi lo ha fatto.">
+  <meta name="description" content="Perché un atlante delle riviste letterarie italiane online, i suoi limiti, le segnalazioni e i crediti.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='9' cy='9' r='7' fill='%233aa384'/%3E%3Cpath d='M23 2 30 15H16z' fill='%234a7fd4'/%3E%3Crect x='3' y='18' width='12' height='12' fill='%238a6fdc'/%3E%3Cpath d='M23 17 29 20.5v7L23 31 17 27.5v-7z' fill='%23dc5d55'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,37 +15,67 @@
   <article class="pagina">
     <a class="torna" href="./">Torna all'atlante</a>
     <h1>Il progetto</h1>
-    <p class="attacco">L'Atlante raccoglie le riviste letterarie italiane che pubblicano online e mostra, per ciascuna, che cosa pubblica e quando è uscita l'ultima volta.</p>
 
-    <h2>Che cos'è</h2>
-    <p>Le riviste letterarie online sono tante, nascono e chiudono di continuo, e capire quali siano ancora attive non è semplice. L'Atlante è un punto di partenza: per chi legge e cerca qualcosa di nuovo, per chi scrive e cerca dove proporre un racconto o una poesia.</p>
-    <p>Nella pagina <b>Riviste</b> trovi tutte le riviste, dalla più recente. Toccando una scheda si apre la sua anagrafica: descrizione, che cosa pubblica, gli ultimi articoli e il link al sito. Nella pagina <b>Ultime uscite</b> trovi gli articoli usciti nelle ultime settimane, giorno per giorno, raggruppati per rivista.</p>
+    <p class="dichiarazione">Ogni atlante è un impossibile. Tra le sue finzioni Borges immaginò che l’unica mappa perfetta fosse quella, inutile e votata all’abbandono, che uguagliava l’Impero stesso: non gli sfuggì che l’atto di mappare un territorio, in apparenza burocratico, non è esente dalla follia e dal paradosso. Se non ci fossimo abituati, potremmo riconoscere la stregoneria che si cela dietro a una riduzione in scala o una proiezione, l’assurdità di fissare su un foglio l’inarrestabile mondo. Raccogliere riviste che nascono, cambiano e muoiono è esercizio per chi ama l’effimero, la foto di un cielo che cambia. Non basterà ad orientarsi ma quantomeno a riconoscere una strada, incrociare la bellezza in qualche punto o una voce con una storia da riferire; insomma a perdersi, e farlo con grazia.</p>
 
     <h2>Limiti</h2>
     <ul>
-      <li>Le date si aggiornano una volta al giorno, la mattina. Un articolo uscito nel pomeriggio compare il giorno dopo.</li>
+      <li>Le date si aggiornano una volta al giorno, la mattina.</li>
       <li>Per alcune riviste la data è una stima: l'anagrafica lo segnala.</li>
       <li>Le riviste a numeri, in PDF o su carta possono sembrare ferme tra un numero e l'altro anche quando non lo sono.</li>
-      <li>Il catalogo è curato a mano e può essere incompleto. Le categorie sono una semplificazione: molte riviste pubblicano più cose di quante ne indichi il loro genere.</li>
+      <li>Il catalogo è curato a mano e può essere incompleto; i generi sono una semplificazione.</li>
     </ul>
 
     <h2>Segnalazioni</h2>
-    <p>Manca una rivista? Una è chiusa, ha cambiato indirizzo o è descritta male? Scrivilo nel modulo: bastano il nome della rivista e due righe.</p>
-    <p id="modulo"></p>
+    <p>Manca una rivista, una è chiusa o descritta male, qualcosa non funziona? Scrivilo qui.</p>
+
+    <!-- Il modulo invia le risposte a un modulo Google: i nomi dei campi sono quelli del modulo originale. -->
+    <form class="modulo" id="modulo" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSdNTLToJMFUkwS_WpZoF0Q8hjoVuNyPrM0ZROEvnX_kqKMjwQ/formResponse">
+      <fieldset class="scelte">
+        <legend>Oggetto</legend>
+        <label><input type="radio" name="entry.58505196" value="Aggiungere una rivista" required><span>Aggiungere una rivista</span></label>
+        <label><input type="radio" name="entry.58505196" value="Modifica o rimozione di una rivista"><span>Modificare o rimuovere una rivista</span></label>
+        <label><input type="radio" name="entry.58505196" value="Segnalare un bug"><span>Qualcosa non funziona</span></label>
+      </fieldset>
+      <label class="campo">
+        <span>Descrizione</span>
+        <textarea name="entry.1240586028" rows="5" required placeholder="Il nome della rivista, l'indirizzo, che cosa cambiare…"></textarea>
+      </label>
+      <label class="campo">
+        <span>La tua email</span>
+        <input type="email" name="emailAddress" required autocomplete="email" placeholder="per risponderti, se serve">
+      </label>
+      <input type="hidden" name="fvv" value="1">
+      <input type="hidden" name="pageHistory" value="0">
+      <button class="bottone" type="submit">Invia</button>
+      <p class="esito" id="esito" role="status"></p>
+    </form>
 
     <h2>Crediti</h2>
-    <p>Ideato e curato da <b>Enrico Santoro</b>, realizzato con <b>Claude</b> di Anthropic.</p>
+    <p>Ideato e curato da <b>Enrico Santoro</b>, co-editato da <b>Claude</b>.</p>
     <p>Un ringraziamento alla <a href="https://larivisteria.github.io" target="_blank" rel="noopener">Rivisteria</a>, un altro progetto open source che raccoglie le riviste letterarie, e a <a href="https://oblique.it" target="_blank" rel="noopener">Oblique</a>.</p>
     <p>I loghi appartengono alle rispettive riviste e servono solo a riconoscerle. Il carattere è Bricolage Grotesque; le forme si ispirano ai manifesti di Giovanni Pintori per Olivetti.</p>
-    <p>Il sito non usa cookie e non raccoglie dati personali: le visite si contano in forma anonima con <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>.</p>
+    <p>Il sito non usa cookie: le visite si contano in forma anonima con <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>. L'email del modulo serve solo a rispondere alle segnalazioni.</p>
   </article>
 
   <script>
-    // Link pubblico del modulo Google (quello che finisce con /viewform). Finché è vuoto, la pagina lo dice.
-    const MODULO = "";
-    document.getElementById("modulo").innerHTML = MODULO
-      ? `<a class="bottone" href="${MODULO}" target="_blank" rel="noopener">Apri il modulo</a>`
-      : "Il modulo per le segnalazioni sarà disponibile a breve.";
+    // Invio senza lasciare la pagina. Google non permette di leggere la risposta (no-cors):
+    // se la richiesta parte, la segnalazione è arrivata; se la rete manca, lo diciamo.
+    const modulo = document.getElementById("modulo"), esito = document.getElementById("esito");
+    modulo.addEventListener("submit", async ev => {
+      ev.preventDefault();
+      const invia = modulo.querySelector("button[type=submit]");
+      invia.disabled = true; invia.textContent = "Invio…"; esito.textContent = "";
+      try {
+        await fetch(modulo.action, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(modulo)) });
+        modulo.reset();
+        modulo.classList.add("inviato");
+        esito.textContent = "Grazie, la segnalazione è arrivata.";
+      } catch {
+        esito.textContent = "Non è partita: controlla la connessione e riprova.";
+      }
+      invia.disabled = false; invia.textContent = "Invia";
+    });
   </script>
   <!-- conteggio visite anonimo, senza cookie (GoatCounter); da localhost non conta -->
   <script data-goatcounter="https://haimirich.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
