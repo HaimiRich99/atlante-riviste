@@ -30,20 +30,19 @@ button, input, select { font: inherit; color: inherit; }
 .manifesto { display: grid; grid-template-columns: minmax(260px, 5fr) 7fr; gap: 32px; align-items: end; padding: 40px var(--margine) 28px; max-width: var(--larghezza); margin: 0 auto; }
 .manifesto h1 { margin: 0; font-weight: 650; font-size: clamp(52px, 8vw, 116px); line-height: .9; letter-spacing: -.015em; font-variation-settings: "opsz" 96, "wdth" 82; }
 .manifesto p { margin: 18px 0 0; max-width: 26em; font-size: 17px; line-height: 1.4; color: var(--grigio); }
-.manifesto .progetto { display: inline-block; margin-top: 14px; font-weight: 700; text-underline-offset: 4px; }
-.poster { display: flex; flex-direction: column; gap: 14px; }
 .forme { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 6px; align-content: flex-end; min-height: 220px; }
 .forme button { display: block; line-height: 0; padding: 0; border: 0; background: none; cursor: pointer; transition: transform .2s ease; }
 .forme button:hover { transform: scale(1.35); }
-.forme.gruppi { display: grid; gap: 10px; min-height: 0; }
-.forme .gruppo { display: grid; grid-template-columns: 76px 1fr; gap: 10px; align-items: center; }
-.forme .gruppo > span { font-weight: 700; font-size: 14px; font-variation-settings: "wdth" 85; }
-.forme .gruppo > div { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-.poster .interr { align-self: flex-end; }
+.forme button { transition: transform .2s ease, opacity .3s ease; }
+.forme button.fuori { opacity: .12; }   /* esclusa dai filtri: resta al suo posto, attenuata */
 
 /* ---------------------------------------------------------------- barra dei filtri */
 .barra { position: sticky; top: 0; z-index: 3; background: var(--fondo); border-bottom: 2px solid var(--nero); }
-.barra-in { max-width: var(--larghezza); margin: 0 auto; padding: 12px var(--margine); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
+/* prima riga: le due schede; seconda riga: filtri a sinistra, interruttore a destra */
+.barra-in { max-width: var(--larghezza); margin: 0 auto; padding: 12px var(--margine); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 26px; }
+.barra-in .schede { grid-column: 1 / -1; }
+.filtri { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; }
+.barra-in .attive { justify-self: end; }
 .schede { display: flex; gap: 4px; }
 .schede button { background: none; border: 0; padding: 6px 12px; cursor: pointer; font-weight: 700; font-size: 17px; font-variation-settings: "wdth" 85; }
 .schede button[aria-selected="true"] { background: var(--nero); color: var(--fondo); }
@@ -67,7 +66,6 @@ button, input, select { font: inherit; color: inherit; }
 .interr input:checked + .binario::after { background: var(--fondo); transform: translateX(16px); }
 .interr input:checked ~ .testo { color: var(--nero); }
 .interr input:focus-visible + .binario { outline: 2px solid var(--nero); outline-offset: 3px; }
-.interr.piccolo { font-size: 14px; }
 
 /* ---------------------------------------------------------------- contenuto */
 main { max-width: var(--larghezza); margin: 0 auto; padding: 22px var(--margine) 90px; min-height: 60vh; }
@@ -129,7 +127,9 @@ main { max-width: var(--larghezza); margin: 0 auto; padding: 22px var(--margine)
 .blocco li.extra { display: none; }
 .blocco.aperto li.extra { display: block; }
 .blocco .altri { margin: 4px 0 0 22px; background: none; border: 0; padding: 0; cursor: pointer; font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
-.estratto { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 4px; font-size: 14.5px; line-height: 1.4; color: var(--testo-2); }
+/* estratto: al massimo tre righe; se il testo è più lungo, l'ultima riga sfuma invece di tagliarsi */
+.estratto { display: block; max-height: 4.2em; overflow: hidden; margin-top: 4px; font-size: 14.5px; line-height: 1.4; color: var(--testo-2); }
+.estratto.lungo { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.6em), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 1.6em), transparent); }
 
 /* ---------------------------------------------------------------- scheda (anagrafica) */
 .velo { position: fixed; inset: 0; background: rgba(0, 0, 0, .12); z-index: 5; }
@@ -172,8 +172,6 @@ main { max-width: var(--larghezza); margin: 0 auto; padding: 22px var(--margine)
 .pagina h2 { margin: 46px 0 10px; padding-top: 14px; border-top: 2px solid var(--nero); font-weight: 650; font-size: 28px; line-height: 1.05; letter-spacing: -.005em; font-variation-settings: "opsz" 60, "wdth" 85; }
 .pagina p, .pagina li { font-size: 16.5px; line-height: 1.55; max-width: 36em; }
 .pagina ul { padding-left: 20px; }
-.pagina .legenda { list-style: none; padding: 0; display: grid; gap: 10px; }
-.pagina .legenda li { display: flex; align-items: center; gap: 12px; }
 
 .pagina .bottone { display: inline-block; background: var(--nero); color: var(--fondo); text-decoration: none; font-weight: 700; padding: 10px 16px; margin-top: 6px; }
 
@@ -182,7 +180,11 @@ main { max-width: var(--larghezza); margin: 0 auto; padding: 22px var(--margine)
   :root { --margine: 18px; }
   .manifesto { grid-template-columns: 1fr; padding-top: 24px; padding-bottom: 20px; }
   .forme { min-height: 0; zoom: .5; gap: 8px 7px; }   /* il manifesto non deve riempire lo schermo */
-  .forme.gruppi { zoom: .6; }
+  .barra-in { grid-template-columns: 1fr; gap: 12px; }
+  .barra-in .attive { justify-self: start; }
+  .filtri { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  .filtri .tipi { grid-column: 1 / -1; flex-wrap: wrap; gap: 8px 16px; }
+  .pubblica select, #q { width: 100%; }
   .barra { position: static; }   /* su telefono la barra è alta: fissa toglierebbe metà schermo */
   .periodo { grid-template-columns: 1fr; gap: 12px; }
   .periodo > h2 { position: static; font-size: 40px; }

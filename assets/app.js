@@ -79,7 +79,7 @@
 
   // ------------------------------------------------------------ dati
   const DEFAULT = { tipo: "", funzione: "", q: "", soloAttive: true };
-  const st = { tab: "riviste", ordine: "recenti", compatta: false, raggruppa: false, ...DEFAULT };
+  const st = { tab: "riviste", ordine: "recenti", compatta: false, ...DEFAULT };
   let R = [], perId = new Map(), aggiornato = null;
 
   async function carica() {
@@ -129,17 +129,19 @@
   const quando = (r) => (r.t ? `Ultima uscita ${fa(r.t)}` : r.vita === "chiusa" ? "Chiusa" : "Data da verificare");
 
   // ------------------------------------------------------------ manifesto
+  // Il manifesto mostra sempre tutte le riviste, così la sua altezza non cambia e la pagina non salta:
+  // i filtri attenuano le forme che non c'entrano invece di toglierle.
   function disegnaManifesto() {
-    const tutte = R.filter((r) => passa(r, true)).sort((a, b) => (b.t || 0) - (a.t || 0));
-    const bottone = (r) => `<button type="button" data-scheda="${esc(r.id)}" title="${esc(r.nome)}, ${r.t ? fa(r.t) : "data sconosciuta"}" aria-label="${esc(r.nome)}">${forma(r.tipo, latoManifesto(r), coloreDi(r))}</button>`;
     const el = $("#forme");
-    el.classList.toggle("gruppi", st.raggruppa);
-    el.innerHTML = st.raggruppa
-      ? GENERI.map((g) => {
-          const l = tutte.filter((r) => r.tipo === g);
-          return l.length ? `<div class="gruppo"><span>${GENERE_PLUR[g]}</span><div>${l.map(bottone).join("")}</div></div>` : "";
-        }).join("")
-      : tutte.map(bottone).join("");
+    if (!el.childElementCount) {
+      el.innerHTML = [...R].sort((a, b) => (b.t || 0) - (a.t || 0)).map((r) =>
+        `<button type="button" data-scheda="${esc(r.id)}" title="${esc(r.nome)}, ${r.t ? fa(r.t) : "data sconosciuta"}" aria-label="${esc(r.nome)}">${forma(r.tipo, latoManifesto(r), coloreDi(r))}</button>`).join("");
+    }
+    $$("button", el).forEach((b) => {
+      const dentro = passa(perId.get(b.dataset.scheda), true);
+      b.classList.toggle("fuori", !dentro);
+      b.tabIndex = dentro ? 0 : -1;
+    });
   }
 
   // ------------------------------------------------------------ vista Riviste
@@ -188,6 +190,10 @@
     const d = giorniDiCalendario(t);
     return d < 2 ? "" : d < 7 ? fmtGiorno.format(t) : fmtGiornoMese.format(t);
   }
+  // sfuma solo gli estratti che non ci stanno nelle tre righe
+  function sfuma(el) {
+    $$(".estratto", el).forEach((e) => e.classList.toggle("lungo", e.scrollHeight > e.clientHeight + 1));
+  }
   function articoliRecenti(r) {
     if (r.s.sospetto) return [];
     const visti = new Set(), out = [];
@@ -216,6 +222,7 @@
   function disegnaUscite(u) {
     const el = $("#uscite");
     if (!u.n) { el.innerHTML = `<p class="vuoto">Nessun articolo negli ultimi ${GIORNI_USCITE} giorni con questi filtri.</p>`; return; }
+    requestAnimationFrame(() => sfuma(el));
     el.innerHTML = u.gruppi.map((g) => `<section class="periodo"><h2>${esc(g.nome)}</h2><div class="blocchi">
       ${g.blocchi.map((b) => `<div class="blocco" data-blocco><h3>${forma(b.r.tipo, 14)}<button type="button" data-scheda="${esc(b.r.id)}">${esc(b.r.nome)}</button></h3><ul>
         ${b.arts.map((a, i) => {
@@ -323,6 +330,7 @@
       ${aff.length ? `<h3>Riviste affini</h3><div class="affini">${aff.map((x) => `<button type="button" data-scheda="${esc(x.id)}">${forma(x.tipo, 11)}${esc(x.nome)}</button>`).join("")}</div>` : ""}`;
     sch.hidden = $("#velo").hidden = false;
     sch.scrollTop = 0;
+    sfuma(sch);
     $(".chiudi", sch).focus({ preventScroll: true });
   }
   function chiudiScheda() {
@@ -352,7 +360,7 @@
       if (ord) { st.ordine = ord.dataset.ordine; return disegna(); }
       if (t.closest("[data-azzera]")) { Object.assign(st, DEFAULT); $("#q").value = ""; return disegna(); }
       const altri = t.closest("[data-altri]");
-      if (altri) { altri.closest("[data-blocco]").classList.add("aperto"); altri.remove(); }
+      if (altri) { const b = altri.closest("[data-blocco]"); b.classList.add("aperto"); altri.remove(); sfuma(b); }
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") chiudiScheda();
@@ -366,7 +374,6 @@
     $("#funzione").addEventListener("change", (e) => { st.funzione = e.target.value; disegna(); });
     $("#solo-attive").addEventListener("change", (e) => { st.soloAttive = e.target.checked; disegna(); });
     $("#compatta").addEventListener("change", (e) => { st.compatta = e.target.checked; disegna(); });
-    $("#raggruppa").addEventListener("change", (e) => { st.raggruppa = e.target.checked; disegnaManifesto(); });
     // la barra dei filtri può andare a capo: le etichette "Oggi", "Ieri"... si fermano sempre sotto di lei
     const barra = $("#barra");
     new ResizeObserver(() => document.documentElement.style.setProperty("--barra", barra.offsetHeight + "px")).observe(barra);

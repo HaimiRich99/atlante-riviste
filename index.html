@@ -16,12 +16,8 @@
     <div class="testata">
       <h1>Atlante delle riviste</h1>
       <p>Le riviste letterarie italiane online: che cosa pubblicano e quando sono uscite l'ultima volta. Ogni forma è una rivista.</p>
-      <a class="progetto" href="progetto.html">Il progetto</a>
     </div>
-    <div class="poster">
-      <div id="forme" class="forme" aria-label="Tutte le riviste, una forma ciascuna"></div>
-      <label class="interr piccolo"><input type="checkbox" id="raggruppa"><span class="binario" aria-hidden="true"></span><span class="testo">Raggruppa per genere</span></label>
-    </div>
+    <div id="forme" class="forme" aria-label="Tutte le riviste, una forma ciascuna"></div>
   </header>
 
   <div class="barra" id="barra"><div class="barra-in">
@@ -29,12 +25,14 @@
       <button role="tab" data-tab="riviste" aria-selected="true">Riviste</button>
       <button role="tab" data-tab="uscite" aria-selected="false">Ultime uscite</button>
     </nav>
-    <div class="tipi" id="tipi" role="group" aria-label="Genere"></div>
-    <label class="pubblica"><span class="sr">Che pubblicano</span>
-      <select id="funzione"><option value="">Che pubblicano…</option></select>
-    </label>
-    <input id="q" type="search" placeholder="Cerca" aria-label="Cerca una rivista o un tema" autocomplete="off">
-    <label class="interr"><input type="checkbox" id="solo-attive" checked><span class="binario" aria-hidden="true"></span><span class="testo">Nascondi le riviste ferme o chiuse</span></label>
+    <div class="filtri">
+      <div class="tipi" id="tipi" role="group" aria-label="Genere"></div>
+      <label class="pubblica"><span class="sr">Che pubblicano</span>
+        <select id="funzione"><option value="">Che pubblicano…</option></select>
+      </label>
+      <input id="q" type="search" placeholder="Cerca" aria-label="Cerca una rivista o un tema" autocomplete="off">
+    </div>
+    <label class="interr attive"><input type="checkbox" id="solo-attive" checked><span class="binario" aria-hidden="true"></span><span class="testo">Nascondi le riviste ferme o chiuse</span></label>
   </div></div>
 
   <main id="main">
@@ -62,5 +60,7 @@
   </footer>
 
   <script src="assets/app.js"></script>
+  <!-- conteggio visite anonimo, senza cookie (GoatCounter); da localhost non conta -->
+  <script data-goatcounter="https://haimirich.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

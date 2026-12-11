@@ -21,25 +21,12 @@
     <p>Le riviste letterarie online sono tante, nascono e chiudono di continuo, e capire quali siano ancora attive non è semplice. L'Atlante è un punto di partenza: per chi legge e cerca qualcosa di nuovo, per chi scrive e cerca dove proporre un racconto o una poesia.</p>
     <p>Nella pagina <b>Riviste</b> trovi tutte le riviste, dalla più recente. Toccando una scheda si apre la sua anagrafica: descrizione, che cosa pubblica, gli ultimi articoli e il link al sito. Nella pagina <b>Ultime uscite</b> trovi gli articoli usciti nelle ultime settimane, giorno per giorno, raggruppati per rivista.</p>
 
-    <h2>Come si legge</h2>
-    <p>Ogni rivista è una forma. La forma e il colore dicono il genere principale:</p>
-    <ul class="legenda" id="legenda"></ul>
-    <p>Le forme grigie sono le riviste ferme. Una rivista è:</p>
-    <ul>
-      <li><b>viva</b> se ha pubblicato nell'ultimo mese;</li>
-      <li><b>attiva</b> se ha pubblicato negli ultimi sei mesi;</li>
-      <li><b>ferma</b> se non pubblica da più di sei mesi;</li>
-      <li><b>chiusa</b> se ha annunciato la chiusura;</li>
-      <li><b>da verificare</b> se non è stato possibile leggere una data, per esempio perché il sito non risponde o pubblica solo sui social.</li>
-    </ul>
-    <p>Di solito le riviste ferme e chiuse sono nascoste; puoi mostrarle con l'interruttore accanto alla ricerca.</p>
-
     <h2>Limiti</h2>
     <ul>
       <li>Le date si aggiornano una volta al giorno, la mattina. Un articolo uscito nel pomeriggio compare il giorno dopo.</li>
       <li>Per alcune riviste la data è una stima: l'anagrafica lo segnala.</li>
       <li>Le riviste a numeri, in PDF o su carta possono sembrare ferme tra un numero e l'altro anche quando non lo sono.</li>
-      <li>Il catalogo è curato a mano e può essere incompleto. Le categorie sono una semplificazione: molte riviste pubblicano più cose di quante ne indichi la loro forma.</li>
+      <li>Il catalogo è curato a mano e può essere incompleto. Le categorie sono una semplificazione: molte riviste pubblicano più cose di quante ne indichi il loro genere.</li>
     </ul>
 
     <h2>Segnalazioni</h2>
@@ -50,22 +37,17 @@
     <p>Ideato e curato da <b>Enrico Santoro</b>, realizzato con <b>Claude</b> di Anthropic.</p>
     <p>Un ringraziamento alla <a href="https://larivisteria.github.io" target="_blank" rel="noopener">Rivisteria</a>, un altro progetto open source che raccoglie le riviste letterarie, e a <a href="https://oblique.it" target="_blank" rel="noopener">Oblique</a>.</p>
     <p>I loghi appartengono alle rispettive riviste e servono solo a riconoscerle. Il carattere è Bricolage Grotesque; le forme si ispirano ai manifesti di Giovanni Pintori per Olivetti.</p>
-    <p>Il sito non usa cookie e non raccoglie dati personali.</p>
+    <p>Il sito non usa cookie e non raccoglie dati personali: le visite si contano in forma anonima con <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>.</p>
   </article>
 
   <script>
     // Link pubblico del modulo Google (quello che finisce con /viewform). Finché è vuoto, la pagina lo dice.
     const MODULO = "";
-    const forma = (tipo, lato, colore) => `<svg width="${lato}" height="${lato}" viewBox="0 0 100 100" fill="${colore || `var(--${tipo})`}" aria-hidden="true">${{
-      racconti: `<circle cx="50" cy="50" r="50"/>`, poesia: `<path d="M50 4 100 96H0z"/>`,
-      critica: `<rect width="100" height="100"/>`, mista: `<path d="M50 0 93.3 25v50L50 100 6.7 75V25z"/>` }[tipo]}</svg>`;
-    document.getElementById("legenda").innerHTML = [
-      ["racconti", "cerchio verde: racconti"], ["poesia", "piramide blu: poesia"],
-      ["critica", "quadrato viola: critica e saggi"], ["mista", "esagono rosso: riviste miste, che pubblicano un po' di tutto"],
-    ].map(([t, l]) => `<li>${forma(t, 22)}<span>${l.replace(/^./, (c) => c.toUpperCase())}</span></li>`).join("");
     document.getElementById("modulo").innerHTML = MODULO
       ? `<a class="bottone" href="${MODULO}" target="_blank" rel="noopener">Apri il modulo</a>`
       : "Il modulo per le segnalazioni sarà disponibile a breve.";
   </script>
+  <!-- conteggio visite anonimo, senza cookie (GoatCounter); da localhost non conta -->
+  <script data-goatcounter="https://haimirich.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

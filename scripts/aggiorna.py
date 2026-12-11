@@ -161,7 +161,7 @@ def clean(s, n=160):
     return re.sub(r"\s+", " ", s)[:n]
 
 
-ESTRATTO_MAX = 220
+ESTRATTO_MAX = 300
 _CODA = re.compile(r"(\[\s*(…|\.\.\.|&hellip;)\s*\]|\b(continua a leggere|leggi tutto|read more|leggi di più)\b.*$"
                    r"|l'articolo .{0,200} proviene da .*$|the post .{0,200} appeared first on .*$)", re.I | re.S)
 

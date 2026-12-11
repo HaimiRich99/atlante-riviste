@@ -1,103 +1,106 @@
 # Atlante delle riviste
 
-Navigatore delle riviste letterarie italiane online: cosa pubblicano, dove sono, se sono ancora vive, cosa è uscito di recente.
-Scelte e metodo sono spiegati in [STUDIO.md](STUDIO.md).
+[![Aggiorna le riviste](https://github.com/HaimiRich99/atlante-riviste/actions/workflows/aggiorna.yml/badge.svg)](https://github.com/HaimiRich99/atlante-riviste/actions/workflows/aggiorna.yml)
 
-## Struttura
+Le riviste letterarie italiane online in un colpo d'occhio: che cosa pubblicano, quando sono uscite l'ultima volta, quali sono ancora attive e che cosa è uscito negli ultimi giorni.
 
-```
-index.html               la pagina: manifesto delle forme, Riviste, Ultime uscite, scheda di ogni rivista
-progetto.html            "Il progetto": spiegazione per chi visita, segnalazioni, crediti
-assets/style.css         stile (forme e colori per genere, un solo carattere: Bricolage Grotesque)
-assets/app.js            logica della pagina, senza librerie esterne
-data/riviste.json        catalogo curato a mano: una rivista per riga
-data/stato.json          generato da scripts/aggiorna.py: non modificare a mano
-scripts/aggiorna.py      controlla date, ultimi articoli con estratto e loghi (Python, più Pillow per i loghi)
-scripts/loghi_generici/  icone di piattaforma da scartare quando si cercano i loghi
-.github/workflows/       aggiornamento automatico ogni giorno alle 10
-assets/loghi/            loghi delle riviste (generati dallo script)
-```
+**Il sito: [haimirich99.github.io/atlante-riviste](https://haimirich99.github.io/atlante-riviste/)**
 
-## Come funziona online
+Le scelte di metodo e di design sono raccontate in [STUDIO.md](STUDIO.md).
 
-Il sito è **statico**: GitHub Pages pubblica i file così come sono. Non serve nessun server, né Python sul sito.
-Python serve solo allo script di aggiornamento, che gira su **GitHub Actions**:
+---
+
+## Come funziona
+
+Il sito è fatto di pagine statiche pubblicate da **GitHub Pages**: nessun server, nessun database.
+
+Le informazioni sulle riviste le aggiorna ogni mattina una **GitHub Action**, [Aggiorna le riviste](https://github.com/HaimiRich99/atlante-riviste/actions/workflows/aggiorna.yml):
 
 ```
-ogni giorno, alle 10 italiane
-  GitHub Actions ──► scripts/aggiorna.py ──► data/stato.json (date e ultimi articoli)
-                                            assets/loghi/      (loghi, scaricati una volta sola)
-                                                │
-                                    commit automatico nel repository
-                                                │
-                                    GitHub Pages ripubblica il sito
+ogni giorno alle 10 (ora italiana)
+  GitHub Action ──► scripts/aggiorna.py ──► data/stato.json   ultime uscite, articoli, estratti
+                                            assets/loghi/      loghi, scaricati una volta sola
+                          │
+                commit automatico nel repository
+                          │
+                GitHub Pages ripubblica il sito
 ```
 
-## Pubblicare su GitHub Pages (una volta sola)
+Per ogni rivista lo script legge le fonti più affidabili (WordPress, Substack, feed RSS), poi quelle indiziarie (sitemap, date nella homepage). Ne ricava la data dell'ultima uscita e gli ultimi otto articoli, con autore e prime righe.
 
-1. Crea un repository su GitHub (pubblico, se vuoi Pages gratuito) e carica questa cartella.
-2. *Settings → Pages*: "Deploy from a branch", branch `main`, cartella `/ (root)`.
-   Dopo un minuto il sito è su `https://<utente>.github.io/<repository>/`.
-3. *Settings → Actions → General → Workflow permissions*: scegli "Read and write permissions".
-   Serve al workflow per salvare `stato.json`.
-4. Scheda *Actions*: apri "Aggiorna le riviste" e premi *Run workflow* per il primo giro.
-   Dopo 2–3 minuti le date e le Ultime uscite sono aggiornate.
+## Aggiornare
 
-## Aggiornamento
+| Come | Che cosa fare |
+|---|---|
+| **Automatico** | Non serve fare nulla: l'Action parte ogni giorno alle 10, ora solare o legale. Se non cambia niente, non fa commit. |
+| **Subito, dal browser** | Apri [l'Action](https://github.com/HaimiRich99/atlante-riviste/actions/workflows/aggiorna.yml) e premi **Run workflow**. Dopo 3–4 minuti il sito è aggiornato. |
+| **Dal proprio computer** | `python scripts/aggiorna.py`, poi commit e push di `data/stato.json` e `assets/loghi/`. Va fatto da una rete che non filtri i siti. |
 
-**Automatico.** Il workflow gira ogni giorno alle **10:00 italiane**, sia con l'ora solare sia con quella legale. GitHub può avviarlo con qualche minuto di ritardo. Se non cambia nulla, non fa commit.
-Per farlo girare **ogni due giorni**, in `.github/workflows/aggiorna.yml` sostituisci `"* * *"` con `"*/2 * *"` nelle due righe `cron`.
+Per farla girare **ogni due giorni**, in [`.github/workflows/aggiorna.yml`](.github/workflows/aggiorna.yml) sostituisci `"* * *"` con `"*/2 * *"` nelle due righe `cron`.
 
-**A mano, dal browser.** Scheda *Actions* → "Aggiorna le riviste" → *Run workflow*. È il modo consigliato per forzare un aggiornamento.
-
-**A mano, dal proprio computer.** Esegui lo script, poi fai commit e push di `data/stato.json`:
-
-```powershell
-python scripts/aggiorna.py
-```
-
-Va fatto da una rete che non filtri i siti: su una rete aziendale molte riviste risultano irraggiungibili e finirebbero tra quelle "da verificare".
-
-**Cose da sapere**
-- GitHub sospende i workflow programmati dei repository **pubblici** dopo 60 giorni senza attività. Finché le riviste pubblicano, il workflow stesso fa un commit quasi ogni giorno e questo non succede. Se dovesse succedere, GitHub manda un'email e basta riattivarlo dalla scheda *Actions*.
-- Se un giro fallisce, GitHub manda un'email al proprietario del repository e il sito resta com'era: niente si rompe.
-- I **loghi** si scaricano una volta sola. Lo script prova nell'ordine: icona del sito WordPress, apple-touch-icon, favicon grandi, logo del tema WordPress, immagini con "logo" nel nome o nella classe, favicon piccole. Accetta solo PNG, JPG, GIF, WebP o ICO: gli SVG sono scartati perché possono contenere codice. Ogni logo viene ritagliato dei margini vuoti e salvato in PNG.
-- Le **icone generiche** vengono scartate e lo script passa al candidato successivo:
-  - icone di piattaforma (WordPress, Wix, Blogger, Drupal), riconosciute dall'indirizzo o confrontando l'immagine con i modelli in `scripts/loghi_generici/`;
-  - immagini vuote: tutte bianche, trasparenti o di un solo colore;
-  - file identici trovati su riviste di domini diversi, la cui impronta resta in `stato.json` alla voce `loghi_generici`.
-
-  Se ne compare un'altra, basta aggiungerne una copia in `scripts/loghi_generici/`.
-- Per aggiornare un logo, cancella il file in `assets/loghi/`: verrà riscaricato al giro successivo. Se un logo non si trova, lo script riprova dopo 14 giorni e intanto la pagina mostra un monogramma.
-- Il catalogo (`data/riviste.json`) non si aggiorna da solo: nuove riviste, chiusure e correzioni si fanno a mano (vedi sotto).
-
-## Vedere il sito in locale
-
-Il browser blocca la lettura dei JSON se apri `index.html` con un doppio clic. Avvia un piccolo server dalla cartella del progetto:
-
-```powershell
-python -m http.server 8000
-```
-
-Poi apri http://localhost:8000. Serve solo in locale: online ci pensa GitHub Pages.
+Buono a sapersi:
+- **Giro fallito.** GitHub manda un'email e il sito resta com'era.
+- **Sospensione.** GitHub sospende le Action programmate dopo 60 giorni senza attività nel repository. Qui non succede, perché l'Action stessa fa un commit quasi ogni giorno. Se capitasse, basta riattivarla dalla scheda *Actions*.
 
 ## Aggiungere o correggere una rivista
 
-Aggiungi una riga in `data/riviste.json`:
+Il catalogo è [`data/riviste.json`](data/riviste.json), curato a mano, con una rivista per riga:
 
 ```json
 {"id": "nome-breve", "nome": "Nome", "url": "https://...", "tipo": "racconti", "funzioni": ["racconti", "interviste"], "formato": ["web"], "nata": 2024, "desc": "Una riga di descrizione."}
 ```
 
-- `tipo`: `poesia` · `racconti` · `critica` · `mista`
-- `funzioni`: `racconti` `poesia` `critica` `recensioni` `interviste` `traduzioni` `reportage` `genere` `immagini` `cultura` `audio`
-- `formato`: `web` · `numeri` · `cartaceo` · `newsletter` · `social`
-- facoltativi: `"stato": "chiusa"` o `"pausa"` con `"dal": 2022`; `"tag": [...]`; `"ultimo_manuale": "2026-10-01"` con `"nota_manuale": "n. 12"` per le riviste a numeri; `"monitor": false` per escluderla dal controllo automatico.
+| Campo | Valori |
+|---|---|
+| `tipo` | `racconti`, `poesia`, `critica`, `mista` |
+| `funzioni` | `racconti`, `poesia`, `critica`, `recensioni`, `interviste`, `traduzioni`, `reportage`, `genere`, `immagini`, `cultura`, `audio` |
+| `formato` | `web`, `numeri`, `cartaceo`, `newsletter`, `social` |
+| facoltativi | `"stato": "chiusa"` o `"pausa"` con `"dal": 2022`; `"tag": [...]`; `"ultimo_manuale": "2026-10-01"` con `"nota_manuale": "n. 12"` per le riviste a numeri; `"monitor": false` per escluderla dal controllo |
 
-Per controllare solo alcune riviste:
+La nuova rivista compare subito sul sito. La sua data e il suo logo arrivano al giro successivo dell'Action.
+
+Per controllare solo alcune riviste: `python scripts/aggiorna.py --solo nazione-indiana,micorrize`.
+
+## Loghi
+
+Lo script scarica il logo di ogni rivista **una volta sola** e lo salva in [`assets/loghi/`](assets/loghi/); se non lo trova, la pagina mostra le iniziali.
+
+Scarta in automatico:
+- le icone di piattaforma (WordPress, Wix, Blogger, Drupal, Facebook);
+- le immagini vuote;
+- gli SVG, perché possono contenere codice.
+
+| Per… | Fai così |
+|---|---|
+| far riscaricare un logo | cancella il file in `assets/loghi/` |
+| scartare una nuova icona generica | aggiungine una copia in [`scripts/loghi_generici/`](scripts/loghi_generici/) |
+
+## Vedere il sito in locale
+
+Aprire `index.html` con un doppio clic non basta: il browser blocca la lettura dei dati. Dalla cartella del progetto:
 
 ```powershell
-python scripts/aggiorna.py --solo nazione-indiana,micorrize
+python -m http.server 8000
 ```
 
-Per escludere un dominio dal controllo, aggiungilo a `BLOCCATI` in `scripts/aggiorna.py`.
+poi apri http://localhost:8000.
+
+## Struttura
+
+| Percorso | Contenuto |
+|---|---|
+| `index.html` | la pagina principale: manifesto delle forme, Riviste, Ultime uscite, scheda di ogni rivista |
+| `progetto.html` | "Il progetto": spiegazione per chi visita, segnalazioni, crediti |
+| `assets/style.css`, `assets/app.js` | stile e logica della pagina, senza librerie esterne |
+| `data/riviste.json` | il catalogo, curato a mano |
+| `data/stato.json` | generato dall'Action: **non modificarlo a mano** |
+| `scripts/aggiorna.py` | lo script di aggiornamento (Python; Pillow facoltativo, per i loghi) |
+| `.github/workflows/aggiorna.yml` | l'Action che lo esegue ogni giorno |
+
+## Se ricrei il repository da zero
+
+1. *Settings → Pages*: "Deploy from a branch", branch `main`, cartella `/ (root)`.
+2. *Settings → Actions → General → Workflow permissions*: "Read and write permissions", così l'Action può salvare i dati.
+3. Scheda *Actions* → "Aggiorna le riviste" → **Run workflow** per il primo giro.
+
+Le visite al sito si contano in forma anonima, senza cookie, con [GoatCounter](https://www.goatcounter.com).
