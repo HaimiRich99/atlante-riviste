@@ -175,7 +175,9 @@ main { max-width: var(--larghezza); margin: 0 auto; padding: 22px var(--margine)
 
 .pagina .bottone { display: inline-block; background: var(--nero); color: var(--fondo); text-decoration: none; font-weight: 700; padding: 10px 16px; margin-top: 6px; border: 0; cursor: pointer; font-size: 16px; }
 .pagina .bottone:disabled { opacity: .5; cursor: default; }
-.pagina .dichiarazione { font-size: 22px; line-height: 1.5; margin: 30px 0 0; max-width: 31em; font-variation-settings: "opsz" 24; text-wrap: pretty; }
+.pagina .dichiarazione { margin: 30px 0 0; }
+.pagina .dichiarazione p { font-size: 22px; line-height: 1.5; margin: 0 0 .9em; max-width: 31em; font-variation-settings: "opsz" 24; text-wrap: pretty; }
+.pagina .dichiarazione b { font-weight: 700; }
 
 /* modulo delle segnalazioni: stesso linguaggio della barra (nero pieno = scelto), campi come le card */
 .modulo { display: grid; gap: 22px; margin-top: 18px; font-size: 16.5px; }
@@ -211,6 +213,6 @@ main { max-width: var(--larghezza); margin: 0 auto; padding: 22px var(--margine)
   .periodo > h2 { position: static; font-size: 40px; }
   .scheda { border-left: 0; }
   .tabella .c-pub { display: none; }
-  .pagina .dichiarazione { font-size: 19px; }
+  .pagina .dichiarazione p { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::after { transition: none !important; animation: none !important; } }
