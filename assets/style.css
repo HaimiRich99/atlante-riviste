@@ -177,23 +177,24 @@ main { max-width: var(--larghezza); margin: 0 auto; padding: 22px var(--margine)
 .pagina .bottone:disabled { opacity: .5; cursor: default; }
 .pagina .dichiarazione { font-size: 22px; line-height: 1.5; margin: 30px 0 0; max-width: 31em; font-variation-settings: "opsz" 24; text-wrap: pretty; }
 
-/* modulo delle segnalazioni: stesso linguaggio della barra (nero pieno = scelto, filo sotto i campi) */
-.modulo { display: grid; gap: 24px; max-width: 36em; margin-top: 18px; }
-.modulo .scelte { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.modulo legend, .modulo .campo > span { display: block; padding: 0; margin-bottom: 8px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+/* modulo delle segnalazioni: stesso linguaggio della barra (nero pieno = scelto), campi come le card */
+.modulo { display: grid; gap: 22px; margin-top: 18px; font-size: 16.5px; }
+.modulo .scelte { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.modulo legend, .modulo .campo > span { display: block; padding: 0; margin-bottom: 8px; font-weight: 700; }
 .modulo .scelte label { cursor: pointer; }
 .modulo .scelte input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.modulo .scelte span { display: block; border: 2px solid var(--nero); padding: 7px 12px; font-weight: 600; transition: background .15s, color .15s; }
+.modulo .scelte span { display: block; border: 2px solid var(--nero); padding: 6px 12px; font-size: 15px; font-weight: 600; transition: background .15s, color .15s; }
 .modulo .scelte label:hover span { background: var(--scheda); }
 .modulo .scelte input:checked + span { background: var(--nero); color: var(--fondo); }
 .modulo .scelte input:focus-visible + span { outline: 2px solid var(--nero); outline-offset: 3px; }
-.modulo textarea, .modulo input[type=email] { display: block; width: 100%; font: inherit; font-size: 16.5px; color: inherit; border: 0; border-radius: 0; }
-.modulo textarea { background: var(--scheda); padding: 12px 14px; resize: vertical; min-height: 8em; line-height: 1.5; }
-.modulo input[type=email] { background: transparent; border-bottom: 1px solid var(--nero); padding: 6px 0; }
-.modulo textarea:focus, .modulo input[type=email]:focus { outline: none; box-shadow: inset 0 -2px 0 var(--nero); }
+.modulo textarea, .modulo input[type=email] { display: block; width: 100%; margin: 0; font: inherit; color: inherit; line-height: 1.5;
+  background: var(--scheda); border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 10px 14px; -webkit-appearance: none; appearance: none; }
+.modulo textarea { resize: none; height: 9em; }
+.modulo textarea:focus, .modulo input[type=email]:focus { outline: none; border-bottom-color: var(--nero); }
 .modulo ::placeholder { color: var(--grigio); opacity: 1; }
-.modulo .bottone { justify-self: start; margin: 0; }
-.modulo .esito { margin: -8px 0 0; font-weight: 600; min-height: 1.5em; }
+.modulo .bottone { justify-self: start; margin: 4px 0 0; }
+.modulo .esito { margin: -6px 0 0; font-weight: 600; }
+.modulo .esito:empty { display: none; }
 
 /* ---------------------------------------------------------------- schermi stretti */
 @media (max-width: 760px) {
